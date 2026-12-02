@@ -1,0 +1,173 @@
+/* =====================================================================
+   Marketplace header + homepage top (top bar, search, orange category
+   bar, wide banner, service strip, featured category cards).
+   Colours come from --color-primary (#f15a24) so it matches the store.
+   ===================================================================== */
+
+/* Top bar */
+.kd-top { background: #f7f8fa; border-bottom: 1px solid #eceef2; font-size: 12.5px; color: #4b5563; }
+.kd-top-link { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: color .15s; }
+.kd-top-link:hover { color: var(--color-primary); }
+.kd-top-hl { color: var(--color-primary); font-weight: 600; }
+.kd-top-dot { width: 3px; height: 3px; margin: 0 12px; border-radius: 999px; background: #c5c9d0; }
+
+/* Main row */
+.kd-header { box-shadow: 0 1px 0 #eceef2; }
+.kd-row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; height: 78px; }
+.kd-ico { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 62px; height: 54px; padding: 0 6px; border-radius: 10px; font-size: 11.5px; font-weight: 500; color: #374151; transition: color .15s, background .15s; }
+.kd-ico:hover { color: var(--color-primary); background: #fff4ef; }
+.kd-ico-sm { display: grid; place-items: center; width: 42px; height: 42px; color: #1f2937; }
+.kd-badge { position: absolute; top: 2px; right: 12px; display: grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--color-primary); color: #fff; font-size: 10px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px #fff; }
+.kd-badge.hidden { display: none; }
+
+/* Search */
+.kd-search { display: flex; align-items: center; width: 100%; height: 48px; padding-left: 2px; border: 2px solid var(--color-primary); border-radius: 999px; background: #fff; transition: box-shadow .2s; }
+.kd-search:focus-within { box-shadow: 0 0 0 4px rgba(241, 90, 36, .12); }
+.kd-search-btn { display: inline-flex; flex: none; align-items: center; gap: 7px; height: 38px; margin-right: 3px; padding: 0 22px; border-radius: 999px; background: var(--color-primary); color: #fff; font-size: 14px; font-weight: 600; transition: filter .15s; cursor: pointer; }
+.kd-search-btn:hover { filter: brightness(.93); }
+@media (max-width: 767px) { .kd-search { height: 44px; } .kd-search-btn { height: 34px; } }
+
+/* Orange category bar */
+.kd-cats { background: linear-gradient(90deg, var(--color-primary), #f97316); color: #fff; }
+.kd-all { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 26px; padding-right: 14px; border-right: 1px solid rgba(255, 255, 255, .35); font-size: 13.5px; font-weight: 700; }
+.kd-cats-track { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.kd-cats-track::-webkit-scrollbar { display: none; }
+.kd-cat { display: inline-flex; flex: none; align-items: center; gap: 7px; height: 44px; padding: 0 12px; font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: background .15s; }
+.kd-cat:hover, .kd-cat.is-active { background: rgba(255, 255, 255, .14); }
+.kd-cat img { width: 20px; height: 20px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18)); }
+.kd-cat img.kd-cat-photo { width: 24px; height: 24px; border-radius: 999px; object-fit: cover; border: 1.5px solid rgba(255, 255, 255, .75); filter: none; background: #fff; }
+
+/* Major category dropdown (Men's / Women's / Kids → sub-categories), desktop only.
+   Display is set by Tailwind classes in the markup (hidden lg:block / lg:inline-grid)
+   so nothing here overrides `hidden`. */
+.kd-catdd-wrap { position: relative; flex: none; display: flex; align-items: center; }
+.kd-catdd-wrap .kd-cat { padding-right: 6px; }
+.kd-catdd-toggle { place-items: center; width: 22px; height: 30px; margin-right: 4px; border-radius: 6px; color: #fff; cursor: pointer; transition: background .15s; }
+.kd-catdd-toggle:hover, .kd-catdd-wrap:hover .kd-catdd-toggle { background: rgba(255, 255, 255, .14); }
+@media (min-width: 1024px) {
+    .kd-cats-track { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}
+.kd-catdd { position: absolute; top: 100%; left: 0; z-index: 80; padding-top: 0; color: #1f2937; }
+.kd-catdd-panel { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; width: 470px; padding: 16px; border: 1px solid #eceef2; border-top: 3px solid var(--color-primary); border-radius: 0 0 14px 14px; background: #fff; box-shadow: 0 18px 40px -18px rgba(17, 24, 39, .35); }
+.kd-catdd-hero { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 10px; background: #f6f6f6; }
+.kd-catdd-hero img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.kd-catdd-hero:hover img { transform: scale(1.05); }
+.kd-catdd-hero span { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 26px 12px 10px; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); color: #fff; font-size: 13px; font-weight: 700; }
+.kd-catdd-list { display: flex; flex-direction: column; gap: 2px; }
+.kd-catdd-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: #374151; transition: background .15s, color .15s; }
+.kd-catdd-list a i { color: #c5c9d0; transition: transform .15s, color .15s; }
+.kd-catdd-list a:hover, .kd-catdd-list a.is-active { background: #fff4ef; color: var(--color-primary); }
+.kd-catdd-list a:hover i { color: var(--color-primary); transform: translateX(2px); }
+
+/* Category drawer tree (mobile "All") */
+.kd-tree-sub a { display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 60px; font-size: 13px; color: #4b5563; transition: background .15s, color .15s; }
+.kd-tree-sub a:hover, .kd-tree-sub a.is-active { background: #fff4ef; color: var(--color-primary); }
+
+.kd-sell { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: 8px; background: #fff; color: var(--color-primary); font-size: 13px; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, .1); transition: transform .15s; }
+.kd-sell:hover { transform: translateY(-1px); }
+
+/* Hero banner */
+.kd-hero { position: relative; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; border-radius: 16px; background: #f15a24; }
+@media (max-width: 1023px) { .kd-hero { aspect-ratio: 1920 / 900; } }
+@media (max-width: 639px) { .kd-hero { border-radius: 12px; } }
+.kd-hero .swiper-pagination { bottom: 12px !important; }
+.kd-hero .swiper-pagination-bullet { width: 8px; height: 8px; background: #fff; opacity: .55; transition: width .25s, opacity .25s; }
+.kd-hero .swiper-pagination-bullet-active { width: 22px; border-radius: 999px; opacity: 1; }
+.kd-hero-arrow { position: absolute; top: 50%; z-index: 10; display: none; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #1f2937; box-shadow: 0 4px 14px rgba(0, 0, 0, .15); transform: translateY(-50%); opacity: 0; transition: opacity .2s, background .2s, color .2s; cursor: pointer; }
+@media (min-width: 1024px) { .kd-hero-arrow { display: grid; } }
+.kd-hero:hover .kd-hero-arrow { opacity: 1; }
+.kd-hero-arrow:hover { background: var(--color-primary); color: #fff; }
+
+/* Service strip */
+.kd-perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 10px; background: #3a3f47; color: #fff; }
+.kd-perks span { display: flex; align-items: center; justify-content: center; gap: 9px; height: 44px; font-size: 13px; font-weight: 600; }
+.kd-perks span + span { border-left: 1px solid rgba(255, 255, 255, .18); }
+.kd-perks i { font-size: 13px; opacity: .85; }
+@media (max-width: 479px) { .kd-perks span { flex-direction: column; gap: 3px; height: 54px; font-size: 11.5px; } }
+
+/* Section heading */
+.kd-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.kd-sec-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #1f2937; }
+.kd-sec-title::before { content: ""; width: 4px; height: 20px; border-radius: 999px; background: var(--color-primary); }
+.kd-view-all { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--color-primary); }
+.kd-view-all i { transition: transform .2s; }
+.kd-view-all:hover i { transform: translateX(3px); }
+
+/* Shop by Category: large Men's / Women's / Kids cards */
+.kd-major-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kd-major-grid.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .kd-major-grid { gap: 16px; } }
+.kd-major { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 14px; background: #f6f6f6; isolation: isolate; box-shadow: 0 1px 0 #eceef2; }
+@media (min-width: 768px) { .kd-major { aspect-ratio: 4 / 5; border-radius: 18px; } }
+@media (min-width: 1024px) { .kd-major { aspect-ratio: 16 / 15; } }
+.kd-major img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.kd-major:hover img { transform: scale(1.05); }
+.kd-major::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .72) 100%); }
+.kd-major-body { position: absolute; inset: auto 0 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; color: #fff; }
+@media (min-width: 768px) { .kd-major-body { gap: 6px; padding: 22px; } }
+.kd-major-count { padding: 2px 8px; border-radius: 999px; background: var(--color-primary); font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+.kd-major-name { font-size: 17px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+@media (min-width: 768px) { .kd-major-name { font-size: 28px; } }
+.kd-major-subs { display: none; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .85); }
+.kd-major-cta { display: none; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 16px; border-radius: 999px; background: #fff; color: var(--color-primary); font-size: 13px; font-weight: 700; transition: background .2s, color .2s; }
+.kd-major:hover .kd-major-cta { background: var(--color-primary); color: #fff; }
+@media (min-width: 768px) { .kd-major-subs { display: block; } .kd-major-cta { display: inline-flex; } }
+@media (max-width: 380px) { .kd-major-count { display: none; } .kd-major-name { font-size: 15px; } .kd-major-body { padding: 10px; } }
+
+/* Featured category cards */
+.kd-cat-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 8px; }
+.kd-cat-row::-webkit-scrollbar { display: none; }
+.kd-catcard { flex: none; width: 112px; display: flex; flex-direction: column; align-items: center; gap: 10px; scroll-snap-align: start; }
+@media (min-width: 1024px) { .kd-catcard { width: 128px; } .kd-cat-row { gap: 18px; } }
+/* Desktop: the category cards share the full row width (bigger cards, no empty space on the right). */
+@media (min-width: 768px) {
+    .kd-cat-row.kd-cat-row--fill { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); gap: 10px; overflow-x: auto; }
+    .kd-cat-row--fill .kd-catcard { width: auto; }
+}
+@media (min-width: 1024px) {
+    .kd-cat-row.kd-cat-row--fill { grid-auto-columns: minmax(130px, 1fr); gap: 18px; }
+    .kd-cat-row--fill .kd-catcard-name { font-size: 14px; }
+}
+.kd-catcard-img { display: block; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden; border: 1px solid #eceef2; border-radius: 14px; background: #f3f4f6; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.kd-catcard:hover .kd-catcard-img { border-color: rgba(241, 90, 36, .45); box-shadow: 0 10px 24px -14px rgba(241, 90, 36, .55); transform: translateY(-3px); }
+.kd-catcard-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.kd-catcard-name { width: 100%; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.3; color: #374151; }
+.kd-catcard:hover .kd-catcard-name { color: var(--color-primary); }
+.kd-catcard-parent { display: block; margin-bottom: 1px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-primary); }
+.kd-row-arrow { position: absolute; top: calc(50% - 22px); z-index: 5; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #eceef2; border-radius: 999px; background: #fff; color: #374151; box-shadow: 0 4px 12px rgba(0, 0, 0, .1); transition: background .15s, color .15s; cursor: pointer; }
+.kd-row-arrow:hover { background: var(--color-primary); color: #fff; }
+
+/* Shop by brand cards (same row/track as the category cards, wider logo tile) */
+.kd-brandcard { flex: none; width: 132px; display: flex; flex-direction: column; align-items: center; gap: 10px; scroll-snap-align: start; }
+@media (min-width: 1024px) { .kd-brandcard { width: 156px; } }
+.kd-brandcard-img { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: 12px; overflow: hidden; border: 1px solid #eceef2; border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.kd-brandcard:hover .kd-brandcard-img { border-color: rgba(241, 90, 36, .45); box-shadow: 0 10px 24px -14px rgba(241, 90, 36, .55); transform: translateY(-3px); }
+.kd-brandcard-img img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; }
+.kd-brandcard-text { font-size: 15px; font-weight: 700; text-align: center; color: #1f2937; }
+.kd-brandcard:hover .kd-catcard-name { color: var(--color-primary); }
+
+/* ===== First screen: hero + service strip on a plain white background ===== */
+.kd-hero-zone {
+    position: relative;
+    background-color: #ffffff;
+}
+.kd-hero-zone-inner { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+.kd-hero-zone .kd-hero { box-shadow: 0 14px 34px -14px rgba(31, 41, 55, .35); }
+
+/* Desktop: the hero + strip fill exactly the first screen below the header.
+   Hero artwork is 1920x900 with everything important in the central ~1400x560 box,
+   so the slide can take any height here (object-cover trims only the plain edges). */
+@media (min-width: 1024px) {
+    .kd-hero-zone-inner {
+        height: calc(100svh - var(--kd-header-h, 150px));
+        min-height: 480px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        gap: 12px;
+    }
+    .kd-hero-zone .kd-hero {
+        aspect-ratio: auto;
+        flex: 1 1 auto;
+        min-height: 360px;
+    }
+}

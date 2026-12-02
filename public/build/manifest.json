@@ -1,0 +1,52 @@
+{
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff": {
+    "file": "assets/geist-sans-latin-400-normal-BOaIZNA2.woff",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2": {
+    "file": "assets/geist-sans-latin-400-normal-gapTbOY8.woff2",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff": {
+    "file": "assets/geist-sans-latin-500-normal-CN2lyvyL.woff",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2": {
+    "file": "assets/geist-sans-latin-500-normal-uokXdC-Q.woff2",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff": {
+    "file": "assets/geist-sans-latin-600-normal-CA1yjETN.woff",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2": {
+    "file": "assets/geist-sans-latin-600-normal-DFOURf8L.woff2",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff": {
+    "file": "assets/geist-sans-latin-700-normal-CjScfYeH.woff",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff2": {
+    "file": "assets/geist-sans-latin-700-normal-BmN9tIp5.woff2",
+    "src": "node_modules/@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CBnBxgJe.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BT5nbvVU.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-BVYAVZZL.css"
+    ]
+  }
+}

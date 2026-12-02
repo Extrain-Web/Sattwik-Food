@@ -1,0 +1,815 @@
+/* ===========================================================================
+   Sattwik Foods theme — maroon, gold and cream.
+   Header (sf-hd), home sections (sf-*), footer (sf-ft), mobile order bar.
+   Kept outside Tailwind layers on purpose only where noted; anything that sets
+   `display` and must also be hidden by Tailwind's `hidden`/`md:hidden` lives in
+   @layer components so the utilities still win.
+   =========================================================================== */
+:root {
+    --sf-maroon: #7d0f16;
+    --sf-maroon-deep: #5a0a10;
+    --sf-red: #a3151f;
+    --sf-red-bright: #c01b26;
+    --sf-gold: #e2a93b;
+    --sf-gold-soft: #f6d98b;
+    --sf-gold-deep: #b9801f;
+    --sf-cream: #fff8ec;
+    --sf-cream-2: #fdf0d9;
+    --sf-cream-3: #f8e6c4;
+    --sf-ink: #3a1a12;
+    --sf-ink-soft: #6b4a3a;
+
+    /* Re-skin the copied storefront so every page follows the brand. */
+    --color-primary: #a3151f;
+    --color-primary-rgb: 163, 21, 31;
+    --color-primary-dark: #7d0f16;
+    --color-primary-light: #f9dcdc;
+    --color-primary-lightest: #fdf0ee;
+    --color-text-primary: #3a1a12;
+    --color-brand-orange: #a3151f; /* old accent (badges, quick-contact button) → brand red */
+}
+
+/* In the components layer so Tailwind utilities (hidden, md:hidden, !grid-cols-1 …) still win. */
+@layer components {
+    body.sf-body {
+        background: var(--sf-cream);
+        color: var(--sf-ink);
+        font-family: 'Hind Siliguri', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .sf-serif {
+        font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+    }
+
+    .sf-latin {
+        font-family: 'Marcellus', 'Noto Serif Bengali', serif;
+    }
+
+    .sf-wrap {
+        width: 100%;
+        max-width: 1240px;
+        margin-inline: auto;
+        padding-inline: 16px;
+    }
+
+    @media (min-width: 1024px) {
+        .sf-wrap { padding-inline: 28px; }
+    }
+
+    /* ------------------------------------------------------- Top contact bar */
+    .sf-topbar {
+        position: relative;
+        z-index: 61;
+        background:
+            radial-gradient(ellipse at 100% 0%, rgba(226, 169, 59, .28), transparent 45%),
+            linear-gradient(90deg, var(--sf-maroon-deep) 0%, var(--sf-red) 50%, var(--sf-maroon-deep) 100%);
+        color: #fff4e0;
+        border-bottom: 2px solid var(--sf-gold);
+        font-size: 13.5px;
+    }
+
+    .sf-topbar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 36px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-topbar { font-size: 14.5px; }
+        .sf-topbar-row { min-height: 40px; }
+    }
+
+    .sf-topbar-group {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .sf-topbar-item {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+        transition: color .2s;
+    }
+
+    .sf-topbar-item svg,
+    .sf-topbar-item i { flex: none; color: var(--sf-gold-soft); }
+
+    a.sf-topbar-item:hover { color: #fff; }
+
+    .sf-topbar-item.hidden { display: none; }
+
+    @media (min-width: 768px) {
+        .sf-topbar-item.md\:inline-flex { display: inline-flex; }
+    }
+
+    @media (min-width: 1024px) {
+        .sf-topbar-item.lg\:inline-flex { display: inline-flex; }
+    }
+
+    /* ------------------------------------------------------------------ Header */
+    .sf-hd {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: linear-gradient(180deg, #fffaf1 0%, var(--sf-cream) 100%);
+        border-bottom: 1px solid #f0dcb8;
+        box-shadow: 0 6px 18px -14px rgba(90, 10, 16, .45);
+    }
+
+    .sf-hd-row {
+        height: 64px;
+        display: grid;
+        grid-template-columns: 44px 1fr 44px;
+        align-items: center;
+    }
+
+    @media (min-width: 768px) {
+        .sf-hd-row {
+            height: 92px;
+            grid-template-columns: auto 1fr auto;
+            gap: 24px;
+        }
+    }
+
+    .sf-logo {
+        display: block;
+        justify-self: center;
+    }
+
+    .sf-logo img {
+        height: 50px;
+        width: auto;
+        filter: drop-shadow(0 4px 6px rgba(90, 10, 16, .25));
+    }
+
+    @media (min-width: 768px) {
+        .sf-logo { justify-self: start; }
+        .sf-logo img { height: 74px; }
+    }
+
+    .sf-nav {
+        justify-self: center;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .sf-nav a {
+        position: relative;
+        padding: 10px 16px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--sf-ink);
+        transition: color .2s;
+    }
+
+    .sf-nav a::after {
+        content: '';
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 2px;
+        height: 2.5px;
+        border-radius: 2px;
+        background: var(--sf-red);
+        transform: scaleX(0);
+        transition: transform .25s;
+    }
+
+    @media (max-width: 1100px) {
+        .sf-nav { gap: 0; }
+        .sf-nav a { padding: 10px 9px; font-size: 15px; }
+        .sf-nav a::after { left: 9px; right: 9px; }
+        .sf-order-btn { padding: 10px 16px; font-size: 15px; }
+    }
+
+    .sf-nav a:hover,
+    .sf-nav a.is-active {
+        color: var(--sf-red);
+    }
+
+    .sf-nav a:hover::after,
+    .sf-nav a.is-active::after {
+        transform: scaleX(1);
+    }
+
+    .sf-order-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 24px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--sf-red-bright), var(--sf-maroon));
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        box-shadow: 0 0 0 2px #f3c66a inset, 0 8px 18px -8px rgba(125, 15, 22, .7);
+        transition: transform .15s, box-shadow .2s;
+        cursor: pointer;
+    }
+
+    .sf-order-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 0 0 2px #f3c66a inset, 0 12px 22px -8px rgba(125, 15, 22, .8);
+    }
+
+    .sf-icon-btn {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        color: var(--sf-red);
+        cursor: pointer;
+    }
+
+    .sf-count {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--sf-gold);
+        color: var(--sf-maroon-deep);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 20px;
+        text-align: center;
+        border: 2px solid #fff;
+    }
+
+    .sf-count.hidden { display: none; }
+
+    .sf-icon-btn .sf-count { top: 2px; right: 0; }
+
+    /* Mobile slide-in menu */
+    .sf-menu-panel {
+        background: var(--sf-cream);
+        border-right: 3px solid var(--sf-gold);
+    }
+
+    .sf-menu-panel a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--sf-ink);
+        border-bottom: 1px solid #f0dcb8;
+    }
+
+    .sf-menu-panel a.is-active { color: var(--sf-red); }
+    .sf-menu-panel a svg { width: 18px; color: var(--sf-red); }
+
+    /* ---------------------------------------------------------------- Hero */
+    .sf-hero {
+        position: relative;
+        background: var(--sf-maroon-deep);
+    }
+
+    .sf-hero .swiper,
+    .sf-hero-single {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+    }
+
+    /* The whole banner is always shown — full width, its own 16:9 shape, never cropped.
+       A banner of another shape is letterboxed (contain) instead of cut. */
+    .sf-hero img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .sf-hero-single img { height: auto; }
+    .sf-hero-single { aspect-ratio: auto; }
+
+    /* Each banner sits in a frame whose background is a blurred copy of itself, so
+       when the frame is wider than the picture the sides blend in instead of
+       showing bars. */
+    .sf-hero-frame {
+        position: relative;
+        display: block;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .sf-hero-frame::before {
+        content: '';
+        position: absolute;
+        inset: -40px;
+        background: var(--hero-bg) center / cover no-repeat;
+        filter: blur(30px) brightness(.8) saturate(1.1);
+    }
+
+    .sf-hero-frame img { position: relative; }
+
+    /* Desktop: the banner fits the screen under the header (never taller than
+       the window, capped at 680px) and is shown whole. Phones keep the full-width image. */
+    @media (min-width: 1024px) {
+        .sf-hero .swiper,
+        .sf-hero-single {
+            aspect-ratio: auto;
+            height: min(56.25vw, calc(100vh - 134px), 680px);
+        }
+
+        .sf-hero-single img { height: 100%; }
+    }
+
+    .sf-hero .swiper-pagination-bullet { background: #fff; opacity: .6; }
+    .sf-hero .swiper-pagination-bullet-active { background: var(--sf-gold); opacity: 1; }
+
+    .sf-hero-arrow {
+        position: absolute;
+        top: 50%;
+        z-index: 10;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        margin-top: -20px;
+        border-radius: 999px;
+        background: rgba(255, 248, 236, .9);
+        color: var(--sf-red);
+        cursor: pointer;
+    }
+
+    /* ------------------------------------------------------- Section headings */
+    .sf-sec {
+        padding-block: 44px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-sec { padding-block: 64px; }
+    }
+
+    .sf-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 28px;
+        text-align: center;
+        font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+        font-weight: 700;
+        font-size: clamp(22px, 4.6vw, 34px);
+        line-height: 1.3;
+        color: var(--sf-red);
+    }
+
+    .sf-title-orn {
+        flex: none;
+        width: 46px;
+        height: 16px;
+        color: var(--sf-gold);
+    }
+
+    .sf-title-orn.is-right { transform: scaleX(-1); }
+
+    @media (max-width: 420px) {
+        .sf-title-orn { width: 30px; }
+    }
+
+    /* ---------------------------------------------------------- Pack cards */
+    .sf-packs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    /* From tablet up the pack card turns sideways, as in the design: jar left, details right. */
+    @media (min-width: 768px) {
+        .sf-packs {
+            grid-template-columns: repeat(auto-fit, minmax(340px, 480px));
+            justify-content: center;
+            gap: 28px;
+        }
+    }
+
+    .sf-pack {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 18px;
+        background: linear-gradient(180deg, #fffdf8 0%, var(--sf-cream-2) 100%);
+        border: 1.5px solid #f0d6a8;
+        box-shadow: 0 14px 30px -22px rgba(90, 10, 16, .55);
+        transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+
+    .sf-pack:hover {
+        transform: translateY(-4px);
+        border-color: var(--sf-red);
+        box-shadow: 0 22px 36px -22px rgba(125, 15, 22, .7);
+    }
+
+    .sf-pack-pic {
+        position: relative;
+        display: block;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 40%, #fff3d6, #f3d9a6);
+    }
+
+    .sf-pack-pic img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s;
+    }
+
+    .sf-pack:hover .sf-pack-pic img { transform: scale(1.05); }
+
+    .sf-pack-tag {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--sf-red);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .sf-pack-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px 12px 14px;
+        text-align: center;
+    }
+
+    @media (min-width: 768px) {
+        .sf-pack { flex-direction: row; }
+        .sf-pack-pic { flex: none; width: 46%; aspect-ratio: auto; min-height: 300px; }
+        .sf-pack-body { justify-content: center; text-align: left; padding: 22px 22px 22px 20px; gap: 4px; }
+    }
+
+    .sf-pack-name {
+        font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+        font-weight: 700;
+        font-size: clamp(17px, 3.8vw, 26px);
+        line-height: 1.3;
+        color: var(--sf-ink);
+    }
+
+    .sf-pack-size {
+        font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+        font-weight: 600;
+        font-size: clamp(15px, 3.2vw, 22px);
+        color: var(--sf-ink);
+    }
+
+    .sf-pack-price {
+        font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+        font-weight: 700;
+        font-size: clamp(20px, 4.6vw, 28px);
+        color: var(--sf-red);
+    }
+
+    .sf-pack-old {
+        margin-left: 6px;
+        font-size: .6em;
+        font-weight: 500;
+        color: var(--sf-ink-soft);
+        text-decoration: line-through;
+    }
+
+    .sf-pack-actions {
+        margin-top: auto;
+        display: grid;
+        gap: 8px;
+        padding-top: 8px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-pack-actions { margin-top: 10px; }
+    }
+
+    .sf-btn {
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: background-color .2s, color .2s, transform .15s;
+    }
+
+    .sf-btn:active { transform: scale(.98); }
+
+    .sf-btn-primary {
+        background: linear-gradient(180deg, var(--sf-red-bright), var(--sf-maroon));
+        color: #fff;
+        box-shadow: 0 8px 16px -10px rgba(125, 15, 22, .8);
+    }
+
+    .sf-btn-primary:hover { background: var(--sf-maroon); }
+
+    .sf-btn-ghost {
+        background: #fff;
+        color: var(--sf-red);
+        border: 1.5px solid var(--sf-red);
+    }
+
+    .sf-btn-ghost:hover { background: var(--sf-red); color: #fff; }
+
+    .sf-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    .sf-more {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .sf-more a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 30px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--sf-red-bright), var(--sf-maroon));
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        box-shadow: 0 0 0 2px #f3c66a inset, 0 10px 20px -10px rgba(125, 15, 22, .8);
+        transition: transform .15s, gap .2s;
+    }
+
+    .sf-more a:hover { transform: translateY(-1px); gap: 14px; }
+
+    /* ------------------------------------------------------------ Why us */
+    .sf-why {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-why { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    }
+
+    .sf-why-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 22px 12px;
+        border-radius: 16px;
+        background: var(--sf-cream-2);
+        border: 1px solid #f2deb9;
+        text-align: center;
+        transition: transform .25s, background-color .25s;
+    }
+
+    .sf-why-card:hover { transform: translateY(-3px); background: #fbe7c4; }
+
+    .sf-why-ico {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 999px;
+        background: #fff;
+        color: var(--sf-red);
+        font-size: 28px;
+        box-shadow: 0 0 0 2px var(--sf-gold-soft);
+    }
+
+    .sf-why-text {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--sf-ink);
+    }
+
+    /* ------------------------------------------------------------ Uses */
+    .sf-uses {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-uses { gap: 24px; max-width: 980px; margin-inline: auto; }
+    }
+
+    .sf-use {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        aspect-ratio: 16 / 9;
+        box-shadow: 0 14px 30px -20px rgba(90, 10, 16, .6);
+    }
+
+    .sf-use img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .6s;
+    }
+
+    .sf-use:hover img { transform: scale(1.06); }
+
+    .sf-use-label {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        padding: 10px 12px 12px;
+        background: linear-gradient(0deg, rgba(125, 15, 22, .95) 0%, rgba(125, 15, 22, .75) 70%, transparent 100%);
+        color: #fff;
+        font-size: clamp(15px, 3.4vw, 22px);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    /* ------------------------------------------------------- Service strip */
+    .sf-service {
+        background: #fffdf8;
+        border-top: 1px solid #f0dcb8;
+    }
+
+    .sf-service-grid {
+        display: grid;
+        gap: 18px;
+        padding-block: 26px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-service-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            padding-block: 30px;
+        }
+
+        .sf-service-item + .sf-service-item { border-left: 1.5px solid var(--sf-gold-soft); }
+    }
+
+    .sf-service-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-inline: 8px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-service-item { justify-content: center; padding-inline: 20px; }
+    }
+
+    .sf-service-ico {
+        flex: none;
+        font-size: 34px;
+        color: var(--sf-red);
+    }
+
+    .sf-service-title {
+        font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--sf-red);
+    }
+
+    .sf-service-sub {
+        font-size: 14px;
+        color: var(--sf-ink-soft);
+    }
+
+    /* ------------------------------------------------------------ Footer */
+    .sf-ft {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at 85% 120%, rgba(226, 169, 59, .28), transparent 55%),
+            linear-gradient(180deg, var(--sf-red) 0%, var(--sf-maroon) 55%, var(--sf-maroon-deep) 100%);
+        color: #fbe9cf;
+        border-top: 3px solid var(--sf-gold);
+    }
+
+    .sf-ft-grid {
+        display: grid;
+        gap: 28px;
+        padding-block: 34px;
+    }
+
+    @media (min-width: 768px) {
+        .sf-ft-grid {
+            grid-template-columns: 1.4fr 1fr 1fr;
+            align-items: center;
+            gap: 0;
+            padding-block: 30px;
+        }
+
+        .sf-ft-col + .sf-ft-col {
+            border-left: 1px solid rgba(246, 217, 139, .35);
+            padding-left: 36px;
+        }
+    }
+
+    .sf-ft-brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .sf-ft-brand img {
+        height: 76px;
+        width: auto;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3));
+    }
+
+    .sf-ft-name {
+        font-family: 'Marcellus', serif;
+        font-size: 26px;
+        color: #fff;
+    }
+
+    .sf-ft-h {
+        margin-bottom: 10px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--sf-gold-soft);
+    }
+
+    .sf-ft-links a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 0;
+        color: #fbe9cf;
+        transition: color .2s;
+    }
+
+    .sf-ft-links a:hover { color: #fff; }
+
+    .sf-ft-soc {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: #fff;
+        font-size: 20px;
+        transition: transform .2s;
+    }
+
+    .sf-ft-soc:hover { transform: translateY(-2px); }
+
+    .sf-ft-bottom {
+        border-top: 1px solid rgba(246, 217, 139, .25);
+        padding-block: 14px;
+        font-size: 13px;
+        color: rgba(251, 233, 207, .75);
+        text-align: center;
+    }
+
+    /* Mobile sticky order bar — leaves room above it in the footer */
+    .sf-mbar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 50;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255, 248, 236, .96);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 -6px 18px -10px rgba(90, 10, 16, .45);
+    }
+
+    .sf-mbar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, var(--sf-red-bright), var(--sf-maroon));
+        color: #fff;
+        font-size: 19px;
+        font-weight: 700;
+        box-shadow: 0 0 0 2px #f3c66a inset;
+    }
+
+    @media (max-width: 767px) {
+        .sf-ft { padding-bottom: 76px; }
+    }
+}

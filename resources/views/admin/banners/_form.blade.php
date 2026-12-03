@@ -34,7 +34,6 @@
     <div class="sm:col-span-2">
         <label class="text-sm font-medium">Image @if (empty($banner) || ! $banner->image)<span class="text-red-500">*</span>@endif</label>
         <input type="file" name="image" accept="image/*" @if (empty($banner) || ! $banner->image) required @endif
-            onchange="if(this.files[0].size > 5 * 1024 * 1024) { alert('Image size is too large! Please select an image under 5MB.'); this.value = ''; }"
             class="mt-1 w-full rounded-lg border border-brand-navy/15 px-4 py-2 text-sm">
         <p class="mt-1 text-xs text-brand-navy/50">
             Recommended size &mdash; <strong>Hero:</strong> 1672&times;856

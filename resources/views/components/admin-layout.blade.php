@@ -430,6 +430,7 @@
             </main>
         </div>
 
+        @include('partials.admin-image-shrink')
         @stack('scripts')
         @livewireScripts
 </body>

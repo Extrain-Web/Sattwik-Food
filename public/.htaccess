@@ -6,7 +6,7 @@
     RewriteEngine On
 
     # Shared hosting: never serve the app folder or hidden files (.env, .git …) directly.
-    RewriteRule ^fayro_app(/.*)?$ - [F,L]
+    RewriteRule ^sattwik_app(/.*)?$ - [F,L]
     RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
     # Handle Authorization Header
@@ -29,10 +29,11 @@
 </IfModule>
 
 # ---------------------------------------------------------------------------
-# Performance: compress text responses and let browsers keep static files.
+# Performance: compress text responses (AddOutputFilterByType needs mod_filter) and let browsers keep static files.
 # Built assets carry a content hash in the filename, and uploaded images get a
 # random name, so a long cache is safe — a changed file gets a new URL.
 # ---------------------------------------------------------------------------
+<IfModule mod_filter.c>
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
     AddOutputFilterByType DEFLATE application/javascript application/x-javascript
@@ -44,6 +45,7 @@
     AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/xml
     AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
     AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
+</IfModule>
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -71,4 +73,21 @@
     <FilesMatch "\.(php|html)$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Upload limits for servers running PHP as an Apache module (others read .user.ini).
+# Phone photos and product videos are bigger than the usual 2 MB default.
+# ---------------------------------------------------------------------------
+<IfModule mod_php.c>
+    php_value upload_max_filesize 64M
+    php_value post_max_size 128M
+    php_value memory_limit 512M
+    php_value max_execution_time 300
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 64M
+    php_value post_max_size 128M
+    php_value memory_limit 512M
+    php_value max_execution_time 300
 </IfModule>

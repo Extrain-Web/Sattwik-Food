@@ -720,6 +720,46 @@
                     </div>
             </div>
 
+            {{-- Combo offer: what's inside --}}
+            @if ($product->is_combo && $product->comboItems->isNotEmpty())
+                <div class="mt-8 rounded-2xl border border-[#f0d6a8] bg-[#fffdf8] p-4 shadow-sm sm:p-6">
+                    <h2 class="font-serif text-lg font-bold text-[var(--sf-red)] sm:text-xl"><i class="fa-solid fa-gift mr-1"></i> এই কম্বোতে যা আছে</h2>
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                        @foreach ($product->comboItems as $item)
+                            @if ($item->product)
+                                <a href="{{ route('products.show', $item->product) }}" class="flex items-center gap-3 rounded-xl border border-[#f0d6a8] bg-white p-3 hover:border-[var(--sf-red)]">
+                                    <img src="{{ image_url($item->product->main_image) }}" alt="" class="h-14 w-14 rounded-lg object-cover">
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block font-semibold">{{ $item->product->name }}</span>
+                                        <span class="text-sm text-gray-500">৳{{ number_format((float) $item->product->price) }} × {{ $item->quantity }}</span>
+                                    </span>
+                                </a>
+                            @endif
+                        @endforeach
+                    </div>
+                    @if ($product->old_price && (float) $product->old_price > (float) $product->price)
+                        <p class="mt-4 text-[15px]">
+                            আলাদা কিনলে <span class="line-through">৳{{ number_format((float) $product->old_price) }}</span> —
+                            কম্বোতে <b class="text-[var(--sf-red)]">৳{{ number_format((float) $product->price) }}</b>,
+                            <b class="text-green-700">বাঁচবে ৳{{ number_format((float) $product->old_price - (float) $product->price) }}</b>
+                        </p>
+                    @endif
+                </div>
+            @endif
+
+            {{-- Product video (Admin → Product → Media → YouTube link) --}}
+            @if ($product->youtube_id)
+                <div class="mt-8 overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-sm sm:p-5">
+                    <h2 class="mb-3 font-serif text-lg font-bold text-brand-navy sm:text-xl"><i class="fa-brands fa-youtube mr-1 text-red-600"></i> ভিডিও দেখুন</h2>
+                    <div class="relative w-full overflow-hidden rounded-xl bg-black" style="aspect-ratio: 16 / 9;">
+                        <iframe src="https://www.youtube-nocookie.com/embed/{{ $product->youtube_id }}?rel=0" title="{{ $product->name }} — ভিডিও"
+                            class="absolute inset-0 h-full w-full" loading="lazy" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            @endif
+
             {{-- Description / Reviews Tabs --}}
             <div class="mt-8 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm" x-data="{ tab: '{{ $errors->any() || session('status') ? 'reviews' : 'desc' }}' }">
                 <div class="flex overflow-x-auto border-b border-gray-100 whitespace-nowrap scrollbar-hide px-2 sm:px-4">

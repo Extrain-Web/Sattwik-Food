@@ -52,11 +52,14 @@
             <p class="sf-ft-h">গুরুত্বপূর্ণ লিংক</p>
             <nav class="sf-ft-links grid grid-cols-2 gap-x-6">
                 <a href="{{ route('home') }}"><i class="fa-solid fa-angle-right text-[11px]"></i>হোম</a>
-                <a href="{{ route('landing.ghee') }}"><i class="fa-solid fa-angle-right text-[11px]"></i>গাওয়া ঘি</a>
+                @foreach (\Illuminate\Support\Facades\Cache::remember('nav:landing_pages', now()->addHours(6), fn () => \App\Models\LandingPage::inMenu()->get(['id', 'name', 'slug'])) as $lp)
+                    <a href="{{ route('landing.show', $lp->slug) }}"><i class="fa-solid fa-angle-right text-[11px]"></i>{{ $lp->name }}</a>
+                @endforeach
                 <a href="{{ route('shop') }}"><i class="fa-solid fa-angle-right text-[11px]"></i>সমস্ত প্রোডাক্ট</a>
                 <a href="{{ route('about') }}"><i class="fa-solid fa-angle-right text-[11px]"></i>আমাদের সম্পর্কে</a>
                 <a href="{{ route('contact') }}"><i class="fa-solid fa-angle-right text-[11px]"></i>যোগাযোগ</a>
                 <a href="{{ route('track') }}"><i class="fa-solid fa-angle-right text-[11px]"></i>অর্ডার ট্র্যাক</a>
+                <a href="{{ route('faq') }}"><i class="fa-solid fa-angle-right text-[11px]"></i>সাধারণ জিজ্ঞাসা</a>
             </nav>
         </div>
 

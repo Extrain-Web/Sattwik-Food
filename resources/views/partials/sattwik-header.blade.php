@@ -1,8 +1,17 @@
 @php
     $sfPhone = \App\Models\SiteSetting::get('contact_phone');
+    // Landing pages marked "show in menu" (Admin → Landing Pages) sit after হোম.
+    $sfLanding = \Illuminate\Support\Facades\Cache::remember('nav:landing_pages', now()->addHours(6),
+        fn () => \App\Models\LandingPage::inMenu()->get(['id', 'name', 'slug']));
+    $sfCurrentLanding = request()->route('landingPage');
     $sfNav = [
         ['label' => 'হোম', 'url' => route('home'), 'active' => request()->routeIs('home'), 'icon' => 'fa-solid fa-house'],
-        ['label' => 'গাওয়া ঘি', 'url' => route('landing.ghee'), 'active' => request()->routeIs('landing.*'), 'icon' => 'fa-solid fa-jar'],
+        ...$sfLanding->map(fn ($lp) => [
+            'label' => $lp->name,
+            'url' => route('landing.show', $lp->slug),
+            'active' => request()->routeIs('landing.*') && optional($sfCurrentLanding)->slug === $lp->slug,
+            'icon' => 'fa-solid fa-jar',
+        ])->all(),
         ['label' => 'সমস্ত প্রোডাক্ট', 'url' => route('shop'), 'active' => request()->routeIs('shop', 'products.show'), 'icon' => 'fa-solid fa-store'],
         ['label' => 'আমাদের সম্পর্কে', 'url' => route('about'), 'active' => request()->routeIs('about'), 'icon' => 'fa-solid fa-leaf'],
         ['label' => 'যোগাযোগ', 'url' => route('contact'), 'active' => request()->routeIs('contact'), 'icon' => 'fa-solid fa-phone'],

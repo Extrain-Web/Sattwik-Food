@@ -97,7 +97,7 @@
                 Go Home
             </a>
             
-            <a href="{{ url('/shop') }}"
+            <a href="{{ route('shop') }}"
                 class="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-navy/15 bg-white px-6 py-3 text-sm font-semibold text-brand-navy shadow-2xs transition hover:border-brand-orange hover:text-brand-orange hover:bg-orange-50/30 cursor-pointer">
                 <i class="fa-solid fa-bag-shopping text-xs"></i>
                 Browse Shop

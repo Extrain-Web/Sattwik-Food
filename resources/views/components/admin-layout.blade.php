@@ -47,6 +47,7 @@
 
                 <div class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-white/40">Management</div>
 
+                @php $sfCanManage = auth()->user()?->isAdmin(); @endphp
                 {{-- Dashboard --}}
                 <a href="{{ route('admin.dashboard') }}"
                     class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer
@@ -113,6 +114,7 @@
                     @endif
                 </a>
 
+                @if ($sfCanManage) {{-- Staff: orders & support only (RestrictStaffRoutes) --}}
                 {{-- Categories Accordion --}}
                 <div>
                     <button type="button" @click="openCategories = !openCategories"
@@ -217,6 +219,7 @@
                         </a>
                     </div>
                 </div>
+                @endif {{-- /Admin-only catalog --}}
 
                 {{-- Customers (Accordion) --}}
                 <div x-data="{ open: {{ request()->routeIs('admin.customers.*') || request()->routeIs('admin.staff.*') ? 'true' : 'false' }} }">
@@ -245,6 +248,7 @@
                     </div>
                 </div>
 
+                @if ($sfCanManage) {{-- Staff: orders & support only (RestrictStaffRoutes) --}}
                 {{-- Reports --}}
                 <a href="{{ route('admin.reports.index') }}"
                     class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer
@@ -259,6 +263,28 @@
                         {{ request()->routeIs('admin.coupons.*') ? 'bg-white/10 text-white font-semibold' : 'text-white/70 hover:bg-white/5 hover:text-white' }}">
                     <i class="fa-solid fa-ticket w-4 text-center"></i>
                     <span>Coupons</span>
+                </a>
+
+                {{-- Combo offers --}}
+                <a href="{{ route('admin.combos.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer
+                        {{ request()->routeIs('admin.combos.*') ? 'bg-white/10 text-white font-semibold' : 'text-white/70 hover:bg-white/5 hover:text-white' }}">
+                    <i class="fa-solid fa-gift w-4 text-center"></i>
+                    <span>Combo Offers</span>
+                </a>
+                {{-- Landing pages --}}
+                <a href="{{ route('admin.landing-pages.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer
+                        {{ request()->routeIs('admin.landing-pages.*') ? 'bg-white/10 text-white font-semibold' : 'text-white/70 hover:bg-white/5 hover:text-white' }}">
+                    <i class="fa-solid fa-bullhorn w-4 text-center"></i>
+                    <span>Landing Pages</span>
+                </a>
+                {{-- FAQ --}}
+                <a href="{{ route('admin.faqs.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer
+                        {{ request()->routeIs('admin.faqs.*') ? 'bg-white/10 text-white font-semibold' : 'text-white/70 hover:bg-white/5 hover:text-white' }}">
+                    <i class="fa-solid fa-circle-question w-4 text-center"></i>
+                    <span>FAQ</span>
                 </a>
 
                 {{-- Wholesale (Accordion): requests, orders, catalog --}}
@@ -299,6 +325,7 @@
                         @endforeach
                     </div>
                 </div>
+                @endif {{-- /Admin-only catalog & marketing --}}
 
                 {{-- Messages --}}
                 <a href="{{ route('admin.messages.index') }}"
@@ -320,8 +347,8 @@
                         <i class="fa-solid fa-gear w-4 text-center"></i>
                         <span>Settings</span>
                     </a>
-                @else
-                    {{-- Staff: store content pages they may edit (site-wide settings stay super-admin only) --}}
+                @elseif ($sfCanManage)
+                    {{-- Admins: store content pages they may edit (site-wide settings stay super-admin only) --}}
                     <div x-data="{ open: {{ request()->routeIs(...$contentRoutes) ? 'true' : 'false' }} }">
                         <button type="button" @click="open = !open"
                             class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer

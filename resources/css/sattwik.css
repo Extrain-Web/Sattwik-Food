@@ -6,13 +6,13 @@
    @layer components so the utilities still win.
    =========================================================================== */
 :root {
-    --sf-maroon: #7d0f16;
-    --sf-maroon-deep: #5a0a10;
-    --sf-red: #a3151f;
-    --sf-red-bright: #c01b26;
-    --sf-gold: #e2a93b;
-    --sf-gold-soft: #f6d98b;
-    --sf-gold-deep: #b9801f;
+    --sf-maroon: #851624;
+    --sf-maroon-deep: #5f0f19;
+    --sf-red: #a51d2d;          /* Heritage Crimson (brief) */
+    --sf-red-bright: #bd2a3b;
+    --sf-gold: #c8a24b;         /* Antique Gold (brief) */
+    --sf-gold-soft: #e9d29a;
+    --sf-gold-deep: #9c7a2e;
     --sf-cream: #fff8ec;
     --sf-cream-2: #fdf0d9;
     --sf-cream-3: #f8e6c4;
@@ -20,13 +20,13 @@
     --sf-ink-soft: #6b4a3a;
 
     /* Re-skin the copied storefront so every page follows the brand. */
-    --color-primary: #a3151f;
-    --color-primary-rgb: 163, 21, 31;
-    --color-primary-dark: #7d0f16;
+    --color-primary: #a51d2d;
+    --color-primary-rgb: 165, 29, 45;
+    --color-primary-dark: #851624;
     --color-primary-light: #f9dcdc;
     --color-primary-lightest: #fdf0ee;
     --color-text-primary: #3a1a12;
-    --color-brand-orange: #a3151f; /* old accent (badges, quick-contact button) → brand red */
+    --color-brand-orange: #a51d2d; /* old accent (badges, quick-contact button) → brand red */
 }
 
 /* In the components layer so Tailwind utilities (hidden, md:hidden, !grid-cols-1 …) still win. */
@@ -61,7 +61,7 @@
         position: relative;
         z-index: 61;
         background:
-            radial-gradient(ellipse at 100% 0%, rgba(226, 169, 59, .28), transparent 45%),
+            radial-gradient(ellipse at 100% 0%, rgba(200, 162, 75, .28), transparent 45%),
             linear-gradient(90deg, var(--sf-maroon-deep) 0%, var(--sf-red) 50%, var(--sf-maroon-deep) 100%);
         color: #fff4e0;
         border-bottom: 2px solid var(--sf-gold);
@@ -119,7 +119,7 @@
         z-index: 60;
         background: linear-gradient(180deg, #fffaf1 0%, var(--sf-cream) 100%);
         border-bottom: 1px solid #f0dcb8;
-        box-shadow: 0 6px 18px -14px rgba(90, 10, 16, .45);
+        box-shadow: 0 6px 18px -14px rgba(95, 15, 25, .45);
     }
 
     .sf-hd-row {
@@ -145,7 +145,7 @@
     .sf-logo img {
         height: 50px;
         width: auto;
-        filter: drop-shadow(0 4px 6px rgba(90, 10, 16, .25));
+        filter: drop-shadow(0 4px 6px rgba(95, 15, 25, .25));
     }
 
     @media (min-width: 768px) {
@@ -209,14 +209,14 @@
         color: #fff;
         font-size: 17px;
         font-weight: 600;
-        box-shadow: 0 0 0 2px #f3c66a inset, 0 8px 18px -8px rgba(125, 15, 22, .7);
+        box-shadow: 0 0 0 2px #dcc078 inset, 0 8px 18px -8px rgba(133, 22, 36, .7);
         transition: transform .15s, box-shadow .2s;
         cursor: pointer;
     }
 
     .sf-order-btn:hover {
         transform: translateY(-1px);
-        box-shadow: 0 0 0 2px #f3c66a inset, 0 12px 22px -8px rgba(125, 15, 22, .8);
+        box-shadow: 0 0 0 2px #dcc078 inset, 0 12px 22px -8px rgba(133, 22, 36, .8);
     }
 
     .sf-icon-btn {
@@ -405,14 +405,14 @@
         border-radius: 18px;
         background: linear-gradient(180deg, #fffdf8 0%, var(--sf-cream-2) 100%);
         border: 1.5px solid #f0d6a8;
-        box-shadow: 0 14px 30px -22px rgba(90, 10, 16, .55);
+        box-shadow: 0 14px 30px -22px rgba(95, 15, 25, .55);
         transition: transform .25s, box-shadow .25s, border-color .25s;
     }
 
     .sf-pack:hover {
         transform: translateY(-4px);
         border-color: var(--sf-red);
-        box-shadow: 0 22px 36px -22px rgba(125, 15, 22, .7);
+        box-shadow: 0 22px 36px -22px rgba(133, 22, 36, .7);
     }
 
     .sf-pack-pic {
@@ -522,7 +522,7 @@
     .sf-btn-primary {
         background: linear-gradient(180deg, var(--sf-red-bright), var(--sf-maroon));
         color: #fff;
-        box-shadow: 0 8px 16px -10px rgba(125, 15, 22, .8);
+        box-shadow: 0 8px 16px -10px rgba(133, 22, 36, .8);
     }
 
     .sf-btn-primary:hover { background: var(--sf-maroon); }
@@ -553,7 +553,7 @@
         color: #fff;
         font-size: 17px;
         font-weight: 600;
-        box-shadow: 0 0 0 2px #f3c66a inset, 0 10px 20px -10px rgba(125, 15, 22, .8);
+        box-shadow: 0 0 0 2px #dcc078 inset, 0 10px 20px -10px rgba(133, 22, 36, .8);
         transition: transform .15s, gap .2s;
     }
 
@@ -620,7 +620,7 @@
         overflow: hidden;
         border-radius: 16px;
         aspect-ratio: 16 / 9;
-        box-shadow: 0 14px 30px -20px rgba(90, 10, 16, .6);
+        box-shadow: 0 14px 30px -20px rgba(95, 15, 25, .6);
     }
 
     .sf-use img {
@@ -637,7 +637,7 @@
         inset-inline: 0;
         bottom: 0;
         padding: 10px 12px 12px;
-        background: linear-gradient(0deg, rgba(125, 15, 22, .95) 0%, rgba(125, 15, 22, .75) 70%, transparent 100%);
+        background: linear-gradient(0deg, rgba(133, 22, 36, .95) 0%, rgba(133, 22, 36, .75) 70%, transparent 100%);
         color: #fff;
         font-size: clamp(15px, 3.4vw, 22px);
         font-weight: 600;
@@ -700,7 +700,7 @@
         position: relative;
         overflow: hidden;
         background:
-            radial-gradient(ellipse at 85% 120%, rgba(226, 169, 59, .28), transparent 55%),
+            radial-gradient(ellipse at 85% 120%, rgba(200, 162, 75, .28), transparent 55%),
             linear-gradient(180deg, var(--sf-red) 0%, var(--sf-maroon) 55%, var(--sf-maroon-deep) 100%);
         color: #fbe9cf;
         border-top: 3px solid var(--sf-gold);
@@ -721,7 +721,7 @@
         }
 
         .sf-ft-col + .sf-ft-col {
-            border-left: 1px solid rgba(246, 217, 139, .35);
+            border-left: 1px solid rgba(233, 210, 154, .35);
             padding-left: 36px;
         }
     }
@@ -776,7 +776,7 @@
     .sf-ft-soc:hover { transform: translateY(-2px); }
 
     .sf-ft-bottom {
-        border-top: 1px solid rgba(246, 217, 139, .25);
+        border-top: 1px solid rgba(233, 210, 154, .25);
         padding-block: 14px;
         font-size: 13px;
         color: rgba(251, 233, 207, .75);
@@ -792,7 +792,7 @@
         padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
         background: rgba(255, 248, 236, .96);
         backdrop-filter: blur(6px);
-        box-shadow: 0 -6px 18px -10px rgba(90, 10, 16, .45);
+        box-shadow: 0 -6px 18px -10px rgba(95, 15, 25, .45);
     }
 
     .sf-mbar a {
@@ -806,7 +806,7 @@
         color: #fff;
         font-size: 19px;
         font-weight: 700;
-        box-shadow: 0 0 0 2px #f3c66a inset;
+        box-shadow: 0 0 0 2px #dcc078 inset;
     }
 
     @media (max-width: 767px) {

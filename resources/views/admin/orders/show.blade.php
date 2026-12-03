@@ -164,7 +164,7 @@
                         </dt>
                         <dd class="font-medium text-gray-900 mt-0.5 leading-relaxed">
                             {{ $order->address }}
-                            @if ($order->thana), {{ $order->thana }}@endif
+                            @if ($order->area), {{ $order->area }}@endif@if ($order->thana), {{ $order->thana }}@endif
                             @if ($order->city), {{ $order->city }}@endif
                         </dd>
                     </div>

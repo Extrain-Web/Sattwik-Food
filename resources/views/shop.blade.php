@@ -73,7 +73,20 @@
     <section x-data="{ filtersOpen: false }" 
              x-init="$watch('filtersOpen', val => { if (window.innerWidth < 1024) document.body.style.overflow = val ? 'hidden' : ''; })" 
              class="mx-auto gb-container py-5 lg:py-8">
-        <h1 class="font-serif text-xl font-bold sm:text-2xl">{{ $activeCategory?->full_name ?? 'Shop All Products' }}</h1>
+        <h1 class="font-serif text-xl font-bold sm:text-2xl">{{ request()->boolean('combo') ? 'কম্বো অফার' : ($activeCategory?->full_name ?? 'সমস্ত প্রোডাক্ট') }}</h1>
+
+        {{-- Quick filter: all products / combo offers --}}
+        <div class="mt-3 flex flex-wrap gap-2">
+            <a href="{{ route('shop', request()->except(['combo', 'page'])) }}"
+                class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition {{ request()->boolean('combo') ? 'border-brand-navy/15 bg-white text-brand-navy hover:border-brand-orange' : 'border-brand-orange bg-brand-orange text-white' }}">
+                <i class="fa-solid fa-store text-xs"></i>সব প্রোডাক্ট
+            </a>
+            <a href="{{ route('shop', array_merge(request()->except(['combo', 'page']), ['combo' => 1])) }}"
+                class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition {{ request()->boolean('combo') ? 'border-brand-orange bg-brand-orange text-white' : 'border-brand-navy/15 bg-white text-brand-navy hover:border-brand-orange' }}">
+                <i class="fa-solid fa-gift text-xs"></i>কম্বো অফার
+                <span class="rounded-full bg-black/10 px-2 text-xs">{{ $comboCount }}</span>
+            </a>
+        </div>
 
         <div class="mt-4 grid gap-8 lg:mt-6 lg:grid-cols-[290px_1fr]">
             {{-- Filter column: static on desktop, slide-over drawer on mobile --}}

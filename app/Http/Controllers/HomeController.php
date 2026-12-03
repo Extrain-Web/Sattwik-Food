@@ -29,6 +29,7 @@ class HomeController extends Controller
         // "পছন্দের প্যাক বেছে নিন": every active product, smallest pack first.
         $products = Product::with(['images', 'variants:id,product_id,stock,is_active'])
             ->active()
+            ->where('is_combo', false) // combo offers live under Products → কম্বো অফার
             ->orderByDesc('is_featured')
             ->orderBy('price')
             ->orderBy('id')

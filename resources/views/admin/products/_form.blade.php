@@ -151,7 +151,12 @@
                 </div>
 
                 <div class="sm:col-span-2" wire:ignore>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Description</label>
+                    <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+                        <label class="block text-sm font-medium text-gray-700">Full Description <span class="text-xs font-normal text-gray-500">(প্রোডাক্টের তথ্য, ব্র্যান্ড স্টোরি, ব্যবহার — সব এখানেই লিখুন)</span></label>
+                        <button type="button" onclick="sfInsertDescriptionOutline()" class="rounded border border-brand-orange px-2.5 py-1 text-xs font-semibold text-brand-orange hover:bg-brand-orange hover:text-white">
+                            <i class="fa-solid fa-list"></i> তিনটা অংশের শিরোনাম বসান
+                        </button>
+                    </div>
                     <!-- Hidden input to store Quill content -->
                     <input type="hidden" name="description" id="description-input" value="{{ old('description', $product->description ?? '') }}">
                     <div id="quill-editor" class="bg-white rounded-b-md border-gray-300" style="min-height: 200px;">
@@ -443,6 +448,13 @@
                     </div>
                     <p class="mt-1 text-xs text-gray-500">PNG, JPG, WEBP up to 10MB (optimized automatically).</p>
                     <p x-show="errors.main_image" x-text="errors.main_image" class="mt-1 text-xs text-red-600" style="display:none;"></p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">YouTube ভিডিও লিংক <span class="text-xs font-normal text-gray-500">(ঐচ্ছিক — প্রোডাক্ট পেজে ভিডিও দেখাবে)</span></label>
+                    <input type="url" name="video_url" value="{{ old('video_url', $product->video_url ?? '') }}" maxlength="255" placeholder="https://www.youtube.com/watch?v=…  অথবা  https://youtu.be/…"
+                        class="block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange">
+                    @error('video_url') <p class="mt-1 text-xs text-red-600">সঠিক YouTube লিংক দিন (youtube.com বা youtu.be)।</p> @enderror
                 </div>
 
                 <div class="sm:col-span-2" x-data="multiImageUploader()">
@@ -776,14 +788,34 @@
 </div>
 
 <!-- Initialize Scripts -->
+<style>
+    /* Multi-line placeholder for the description (প্রোডাক্টের তথ্য / ব্র্যান্ড স্টোরি / ব্যবহার) */
+    #quill-editor .ql-editor.ql-blank::before { white-space: pre-line; font-style: normal; color: #9ca3af; }
+</style>
 <script>
+    // Puts the three section headings into an empty description (admin then writes under each).
+    function sfInsertDescriptionOutline() {
+        if (! window.quill) return;
+        const text = quill.getText().trim();
+        if (text && ! confirm('বর্তমান লেখার নিচে তিনটা শিরোনাম যোগ হবে। চালিয়ে যাবেন?')) return;
+        const outline = '<h3>প্রোডাক্টের তথ্য</h3><p><br></p><h3>ব্র্যান্ড স্টোরি</h3><p><br></p><h3>ব্যবহার</h3><p><br></p>';
+        const at = text ? quill.getLength() : 0;
+        if (! text) quill.setText('');
+        quill.clipboard.dangerouslyPasteHTML(at, outline);
+        quill.setSelection(text ? at + 1 : 1, 0);
+    }
+
     // Initialize Quill Editor
     var quill;
     document.addEventListener("livewire:navigated", function() {
         if(typeof Quill !== 'undefined' && document.getElementById('quill-editor')) {
             quill = new Quill('#quill-editor', {
                 theme: 'snow',
-                placeholder: 'Write a compelling product description...',
+                placeholder: [
+                    'প্রোডাক্টের তথ্য:', 'পণ্যটি কী, কীভাবে তৈরি, ওজন/সাইজ, সংরক্ষণ…', '',
+                    'ব্র্যান্ড স্টোরি:', 'Sattwik Foods-এর গল্প, মান ও বিশ্বাসের কথা…', '',
+                    'ব্যবহার:', 'কোন কোন রান্নায় বা কীভাবে ব্যবহার করবেন…',
+                ].join('\n'),
                 modules: {
                     toolbar: [
                         [{ 'header': [1, 2, 3, false] }],

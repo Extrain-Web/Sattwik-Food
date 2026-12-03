@@ -10,7 +10,7 @@ class ProductController extends Controller
     {
         abort_unless($product->is_active, 404);
 
-        $product->load(['category.parent', 'images', 'brand', 'variants', 'orderItems']);
+        $product->load(['category.parent', 'images', 'brand', 'variants', 'orderItems', 'comboItems']);
 
         $reviews = $product->reviews()->approved()->latest()->get();
 

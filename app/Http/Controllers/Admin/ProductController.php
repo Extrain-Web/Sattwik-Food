@@ -28,10 +28,10 @@ class ProductController extends Controller
 
         // Counters shown as quick filter chips.
         $counts = [
-            'all' => Product::count(),
-            'low' => Product::whereBetween('stock', [1, self::LOW_STOCK])->count(),
-            'out' => Product::where('stock', '<=', 0)->count(),
-            'inactive' => Product::where('is_active', false)->count(),
+            'all' => Product::where('is_combo', false)->count(),
+            'low' => Product::where('is_combo', false)->whereBetween('stock', [1, self::LOW_STOCK])->count(),
+            'out' => Product::where('is_combo', false)->where('stock', '<=', 0)->count(),
+            'inactive' => Product::where('is_combo', false)->where('is_active', false)->count(),
         ];
 
         return view('admin.products.index', [
@@ -76,7 +76,7 @@ class ProductController extends Controller
     /** The product list query with every filter and sort of the list page (shared by index and export). */
     private function filteredQuery(Request $request)
     {
-        $query = Product::with(['category', 'brand'])
+        $query = Product::with(['category', 'brand'])->where('is_combo', false) // combos: Admin → Combo Offers
             ->when($request->search, fn ($q, $search) => $q->where(function ($sub) use ($search) {
                 $sub->where('name', 'like', "%{$search}%")->orWhere('sku', 'like', "%{$search}%");
             }))
@@ -443,6 +443,8 @@ class ProductController extends Controller
             'is_new_arrival' => ['sometimes', 'boolean'],
             'is_active' => ['sometimes', 'boolean'],
             'main_image' => ['nullable', 'image', 'max:10240'],
+            // YouTube link (watch / youtu.be / shorts / embed) shown on the product page.
+            'video_url' => ['nullable', 'string', 'max:255', 'regex:~^(https?://)?(www\.|m\.)?(youtube\.com|youtube-nocookie\.com|youtu\.be)/~i'],
             'images' => ['nullable', 'array'],
             'images.*' => ['file', 'mimes:jpeg,jpg,png,webp,gif,mp4,mov,webm,ogv,ogg,m4v,avi,mkv,3gp', 'max:20480'],
             'has_variants' => ['sometimes', 'boolean'],

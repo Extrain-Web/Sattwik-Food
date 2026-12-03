@@ -78,6 +78,7 @@ class OrderController extends Controller
             'address' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:100'],
             'thana' => ['nullable', 'string', 'max:100'],
+            'area' => ['nullable', 'string', 'max:150'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'admin_note' => ['nullable', 'string', 'max:2000'],
             'payment_method' => ['required', 'in:cod,piprapay,manual,bkash,nagad,rocket'],
@@ -138,6 +139,7 @@ class OrderController extends Controller
                 'address' => $data['address'],
                 'city' => $data['city'],
                 'thana' => $data['thana'] ?? null,
+                'area' => $data['area'] ?? null,
                 'delivery_area' => Bangladesh::areaFor($data['city']),
                 'notes' => $data['notes'] ?? null,
                 // The edit form always posts the field, so an empty box clears the note.
@@ -401,6 +403,7 @@ class OrderController extends Controller
             'address' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:100'],
             'thana' => ['nullable', 'string', 'max:100'],
+            'area' => ['nullable', 'string', 'max:150'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'payment_method' => ['required', 'in:cod,piprapay,manual,bkash,nagad,rocket'],
             'payment_status' => ['required', 'in:unpaid,paid'],
@@ -466,6 +469,7 @@ class OrderController extends Controller
                 'address' => $data['address'],
                 'city' => $data['city'],
                 'thana' => $data['thana'] ?? null,
+                'area' => $data['area'] ?? null,
                 'delivery_area' => Bangladesh::areaFor($data['city']),
                 'notes' => $data['notes'] ?? null,
                 'subtotal' => $subtotal,
@@ -572,11 +576,21 @@ class OrderController extends Controller
     /** $direction: +1 returns stock to the shelf, -1 takes it back off. */
     private function adjustStock(Order $order, int $direction): void
     {
+        $comboQtys = [];
         foreach ($order->items()->with('product.variants')->get() as $item) {
             $item->product?->increment('stock', $direction * $item->quantity);
 
             // Variant orders also hold the variant's own stock: find it by the saved size/colour options.
             $this->variantFor($item)?->increment('stock', $direction * $item->quantity);
+
+            if ($item->product?->is_combo) {
+                $comboQtys[$item->product_id] = ($comboQtys[$item->product_id] ?? 0) + $item->quantity;
+            }
+        }
+
+        // Combo offers: their items go back to (or come off) the shelf as well.
+        foreach (\App\Support\ComboStock::itemsFor($comboQtys) as $productId => $qty) {
+            Product::whereKey($productId)->increment('stock', $direction * $qty);
         }
     }
 
@@ -653,6 +667,13 @@ class OrderController extends Controller
             if ($variantId) {
                 $reserved['variants'][$variantId] = ($reserved['variants'][$variantId] ?? 0) + $quantity;
             }
+        }
+
+        // Combo offers hold their items' stock too.
+        $comboIds = $reserved['products'] ? Product::whereIn('id', array_keys($reserved['products']))->where('is_combo', true)->pluck('id')->all() : [];
+        $comboQtys = array_intersect_key($reserved['products'], array_flip($comboIds));
+        foreach (\App\Support\ComboStock::itemsFor($comboQtys) as $productId => $qty) {
+            $reserved['products'][$productId] = ($reserved['products'][$productId] ?? 0) + $qty;
         }
 
         return $reserved;

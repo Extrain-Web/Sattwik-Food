@@ -111,7 +111,7 @@
                         <td class="px-3 py-3">
                             <p class="font-medium">{{ $order->name }}</p>
                             <a href="tel:{{ $order->phone }}" class="text-xs text-brand-navy/60 hover:text-brand-orange">{{ $order->phone }}</a>
-                            <p class="max-w-[220px] truncate text-xs text-brand-navy/50" title="{{ collect([$order->address, $order->thana, $order->city])->filter()->implode(', ') }}">{{ collect([$order->thana, $order->city])->filter()->implode(', ') }}</p>
+                            <p class="max-w-[220px] truncate text-xs text-brand-navy/50" title="{{ collect([$order->address, $order->area, $order->thana, $order->city])->filter()->implode(', ') }}">{{ collect([$order->thana, $order->city])->filter()->implode(', ') }}</p>
                         </td>
                         <td class="px-3 py-3 font-semibold">৳{{ money($order->cod_due) }}
                             <p class="text-[11px] font-normal text-brand-navy/50">{{ $order->payment_method_name ?? strtoupper($order->payment_method) }}</p>

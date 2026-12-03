@@ -75,7 +75,7 @@
                     <p>{{ $order->phone }}</p>
                     @if ($order->email)<p>{{ $order->email }}</p>@endif
                     <p>{{ $order->address }}</p>
-                    <p>{{ $order->thana ? $order->thana . ', ' : '' }}{{ $order->city }}</p>
+                    <p>{{ $order->area ? $order->area . ', ' : '' }}{{ $order->thana ? $order->thana . ', ' : '' }}{{ $order->city }}</p>
                 </div>
             </div>
 

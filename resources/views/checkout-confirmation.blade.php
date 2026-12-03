@@ -91,7 +91,7 @@
 
             <div class="mt-4 flex justify-between gap-4 border-t border-brand-navy/10 pt-4 text-sm">
                 <span class="shrink-0 text-brand-navy/60">Delivery Address</span>
-                <span class="text-right">{{ collect([$order->address, $order->thana, $order->city])->filter()->implode(', ') }}</span>
+                <span class="text-right">{{ collect([$order->address, $order->area, $order->thana, $order->city])->filter()->implode(', ') }}</span>
             </div>
 
             <div class="mt-2 flex justify-between text-sm">

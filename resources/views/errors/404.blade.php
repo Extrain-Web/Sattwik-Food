@@ -70,7 +70,7 @@
                 <i class="fa-solid fa-house text-xs"></i>
                 Go Home
             </a>
-            <a href="{{ url('/shop') }}"
+            <a href="{{ route('shop') }}"
                 class="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-navy/15 bg-white px-6 py-3 text-sm font-semibold text-brand-navy transition hover:border-brand-orange hover:text-brand-orange">
                 <i class="fa-solid fa-bag-shopping text-xs"></i>
                 Browse Shop

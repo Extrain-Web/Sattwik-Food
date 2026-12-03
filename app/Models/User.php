@@ -82,9 +82,10 @@ class User extends Authenticatable
         return in_array($this->role, ['staff', 'admin', 'super_admin']) || $this->is_admin;
     }
 
+    /** Admin or Super Admin (Staff accounts also carry is_admin, so the role decides). */
     public function isAdmin(): bool
     {
-        return in_array($this->role, ['admin', 'super_admin']) || $this->is_admin;
+        return in_array($this->role, ['admin', 'super_admin'], true) || $this->isSuperAdmin();
     }
 
     public function isSuperAdmin(): bool

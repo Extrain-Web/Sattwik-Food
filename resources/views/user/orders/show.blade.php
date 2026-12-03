@@ -269,6 +269,13 @@
                                 </dd>
                             </div>
 
+                            @if ($order->area)
+                                <div>
+                                    <dt class="text-xs text-gray-400 font-medium">Area</dt>
+                                    <dd class="font-medium text-brand-navy mt-0.5">{{ $order->area }}</dd>
+                                </div>
+                            @endif
+
                             @if ($order->thana)
                                 <div>
                                     <dt class="text-xs text-gray-400 font-medium">Thana / Upazila</dt>

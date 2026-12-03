@@ -47,11 +47,12 @@ Route::middleware('auth')->prefix('user')->name('user.')->group(function () {
 });
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/shop', [ShopController::class, 'index'])->name('shop');
-Route::get('/gawa-ghee', [\App\Http\Controllers\LandingController::class, 'ghee'])->name('landing.ghee');
-Route::post('/gawa-ghee/order', [\App\Http\Controllers\LandingController::class, 'order'])->middleware('throttle:10,1,landing-order')->name('landing.order');
+Route::get('/products', [ShopController::class, 'index'])->name('shop');
+// Old addresses keep working (bookmarks, shared links, ads).
+Route::get('/shop', fn (\Illuminate\Http\Request $r) => redirect()->to('/products'.($r->getQueryString() ? '?'.$r->getQueryString() : ''), 301));
 Route::get('/offers', [OfferController::class, 'index'])->name('offers');
-Route::get('/track', [OrderTrackingController::class, 'index'])->middleware('throttle:20,1,track')->name('track');
+Route::get('/track-order', [OrderTrackingController::class, 'index'])->middleware('throttle:20,1,track')->name('track');
+Route::get('/track', fn (\Illuminate\Http\Request $r) => redirect()->to('/track-order'.($r->getQueryString() ? '?'.$r->getQueryString() : ''), 301));
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::get('/brands', [BrandController::class, 'index'])->name('brands.index');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
@@ -64,6 +65,7 @@ Route::get('/sitemap-pages.xml', [\App\Http\Controllers\SitemapController::class
 Route::get('/sitemap-all.xml', [\App\Http\Controllers\SitemapController::class, 'all'])->name('sitemap.all');
 Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robots']);
 Route::get('/about', [\App\Http\Controllers\AboutController::class, 'index'])->name('about');
+Route::get('/faq', fn () => view('faq', ['faqs' => \App\Models\Faq::active()->ordered()->get()]))->name('faq');
 Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:5,1,contact')->name('contact.store');
 // ---- Wholesale: catalog (prices only for verified wholesalers), application, login, cart & orders ----

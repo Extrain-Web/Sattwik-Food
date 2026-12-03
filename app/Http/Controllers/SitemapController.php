@@ -180,7 +180,7 @@ class SitemapController extends Controller
 
             foreach ($categories as $cat) {
                 $w->startElement('url');
-                $w->writeElement('loc', $baseUrl . '/shop?category=' . $cat->slug);
+                $w->writeElement('loc', $baseUrl . '/products?category=' . $cat->slug);
                 if ($cat->updated_at) {
                     $w->writeElement('lastmod', date('c', strtotime($cat->updated_at)));
                 }
@@ -201,7 +201,7 @@ class SitemapController extends Controller
 
             foreach ($brands as $brand) {
                 $w->startElement('url');
-                $w->writeElement('loc', $baseUrl . '/shop?brand=' . $brand->slug);
+                $w->writeElement('loc', $baseUrl . '/products?brand=' . $brand->slug);
                 if ($brand->updated_at) {
                     $w->writeElement('lastmod', date('c', strtotime($brand->updated_at)));
                 }
@@ -240,13 +240,13 @@ class SitemapController extends Controller
 
             $staticRoutes = [
                 ['url' => $baseUrl . '/', 'priority' => '1.0', 'freq' => 'daily'],
-                ['url' => $baseUrl . '/shop', 'priority' => '0.9', 'freq' => 'daily'],
+                ['url' => $baseUrl . '/products', 'priority' => '0.9', 'freq' => 'daily'],
                 ['url' => $baseUrl . '/offers', 'priority' => '0.8', 'freq' => 'daily'],
                 ['url' => $baseUrl . '/categories', 'priority' => '0.7', 'freq' => 'weekly'],
                 ['url' => $baseUrl . '/brands', 'priority' => '0.6', 'freq' => 'weekly'],
                 ['url' => $baseUrl . '/about', 'priority' => '0.5', 'freq' => 'monthly'],
                 ['url' => $baseUrl . '/contact', 'priority' => '0.5', 'freq' => 'monthly'],
-                ['url' => $baseUrl . '/track', 'priority' => '0.4', 'freq' => 'monthly'],
+                ['url' => $baseUrl . '/track-order', 'priority' => '0.4', 'freq' => 'monthly'],
             ];
 
             $cmsPages = DB::table('pages')
@@ -311,13 +311,13 @@ class SitemapController extends Controller
 
             $staticRoutes = [
                 ['url' => $baseUrl . '/', 'priority' => '1.0', 'freq' => 'daily'],
-                ['url' => $baseUrl . '/shop', 'priority' => '0.9', 'freq' => 'daily'],
+                ['url' => $baseUrl . '/products', 'priority' => '0.9', 'freq' => 'daily'],
                 ['url' => $baseUrl . '/offers', 'priority' => '0.8', 'freq' => 'daily'],
                 ['url' => $baseUrl . '/categories', 'priority' => '0.7', 'freq' => 'weekly'],
                 ['url' => $baseUrl . '/brands', 'priority' => '0.6', 'freq' => 'weekly'],
                 ['url' => $baseUrl . '/about', 'priority' => '0.5', 'freq' => 'monthly'],
                 ['url' => $baseUrl . '/contact', 'priority' => '0.5', 'freq' => 'monthly'],
-                ['url' => $baseUrl . '/track', 'priority' => '0.4', 'freq' => 'monthly'],
+                ['url' => $baseUrl . '/track-order', 'priority' => '0.4', 'freq' => 'monthly'],
             ];
             foreach ($staticRoutes as $item) {
                 $w->startElement('url');
@@ -341,7 +341,7 @@ class SitemapController extends Controller
 
             foreach (DB::table('categories')->where('is_active', 1)->select(['slug', 'name', 'image', 'updated_at'])->cursor() as $cat) {
                 $w->startElement('url');
-                $w->writeElement('loc', $baseUrl . '/shop?category=' . $cat->slug);
+                $w->writeElement('loc', $baseUrl . '/products?category=' . $cat->slug);
                 if ($cat->updated_at) {
                     $w->writeElement('lastmod', date('c', strtotime($cat->updated_at)));
                 }
@@ -360,7 +360,7 @@ class SitemapController extends Controller
 
             foreach (DB::table('brands')->where('is_active', 1)->select(['slug', 'name', 'logo', 'updated_at'])->cursor() as $brand) {
                 $w->startElement('url');
-                $w->writeElement('loc', $baseUrl . '/shop?brand=' . $brand->slug);
+                $w->writeElement('loc', $baseUrl . '/products?brand=' . $brand->slug);
                 if ($brand->updated_at) {
                     $w->writeElement('lastmod', date('c', strtotime($brand->updated_at)));
                 }

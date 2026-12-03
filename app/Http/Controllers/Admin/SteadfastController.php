@@ -255,6 +255,7 @@ class SteadfastController extends Controller
         // Prepare delivery address
         $fullAddress = trim(implode(', ', array_filter([
             $order->address,
+            $order->area,
             $order->thana,
             $order->city,
         ])));

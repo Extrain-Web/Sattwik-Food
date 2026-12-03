@@ -41,11 +41,14 @@ class Product extends Model
         'ratings_per_interval',
         'min_rating',
         'max_rating',
+        'is_combo',
+        'video_url',
     ];
 
     protected function casts(): array
     {
         return [
+            'is_combo' => 'boolean',
             'price' => 'decimal:2',
             'old_price' => 'decimal:2',
             'rating' => 'decimal:1',
@@ -94,6 +97,32 @@ class Product extends Model
         return $this->hasMany(ProductImage::class)->orderBy('sort_order');
     }
 
+    /** Combo offer: the products (and how many of each) inside this combo. */
+    public function comboItems()
+    {
+        return $this->hasMany(ComboItem::class, 'combo_id')->orderBy('sort_order')->with('product');
+    }
+
+    public function scopeCombos($query)
+    {
+        return $query->where('is_combo', true);
+    }
+
+    /** YouTube video id from any common link form (watch, youtu.be, shorts, embed), or null. */
+    public function getYoutubeIdAttribute(): ?string
+    {
+        $url = trim((string) $this->video_url);
+        if ($url === '') {
+            return null;
+        }
+
+        if (preg_match('~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $url, $m)) {
+            return $m[1];
+        }
+
+        return preg_match('~^[A-Za-z0-9_-]{11}$~', $url) ? $url : null;
+    }
+
     public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
@@ -122,6 +151,23 @@ class Product extends Model
      */
     public function getAvailableStockAttribute(): int
     {
+        // A combo has no stock of its own: as many as its scarcest item allows.
+        if ($this->is_combo) {
+            $items = $this->relationLoaded('comboItems') ? $this->comboItems : $this->comboItems()->get();
+            if ($items->isEmpty()) {
+                return 0;
+            }
+
+            return (int) $items->map(function ($item) {
+                $product = $item->product;
+                if (! $product || ! $product->is_active || $product->is_combo) {
+                    return 0;
+                }
+
+                return intdiv(max(0, $product->available_stock), max(1, (int) $item->quantity));
+            })->min();
+        }
+
         $variants = $this->relationLoaded('variants')
             ? $this->variants
             : $this->variants()->get(['id', 'product_id', 'stock', 'is_active']);

@@ -33,7 +33,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
-    Route::middleware('admin')->group(function () {
+    // 'admin' = any staff account; RestrictStaffRoutes keeps Staff to orders & support.
+    Route::middleware(['admin', \App\Http\Middleware\RestrictStaffRoutes::class])->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('categories', CategoryController::class)->except('show');
@@ -80,6 +81,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');
 
         Route::resource('coupons', CouponController::class)->except('show');
+        Route::resource('faqs', \App\Http\Controllers\Admin\FaqController::class)->except('show');
+        Route::resource('combos', \App\Http\Controllers\Admin\ComboController::class)->except('show')->parameters(['combos' => 'combo']);
+        Route::resource('landing-pages', \App\Http\Controllers\Admin\LandingPageController::class)->except('show')->parameters(['landing-pages' => 'landingPage']);
+        Route::post('landing-pages/{landingPage}/duplicate', [\App\Http\Controllers\Admin\LandingPageController::class, 'duplicate'])->name('landing-pages.duplicate');
+        Route::patch('landing-pages/{landingPage}/toggle', [\App\Http\Controllers\Admin\LandingPageController::class, 'toggle'])->name('landing-pages.toggle');
 
         Route::get('delivery-charge', [DeliveryChargeController::class, 'edit'])->name('delivery.edit');
         Route::put('delivery-charge', [DeliveryChargeController::class, 'update'])->name('delivery.update');

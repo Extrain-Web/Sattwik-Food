@@ -109,6 +109,31 @@ HTML;
                 'is_active' => true,
             ]);
 
+            // ---- গাওয়া ঘি landing page at /gawa-ghee (Admin → Landing Pages) ----
+            // firstOrCreate: a re-run never overwrites what the admin has edited.
+            \App\Models\LandingPage::firstOrCreate(['slug' => 'gawa-ghee'], [
+                'name' => 'গাওয়া ঘি',
+                'is_active' => true,
+                'show_in_menu' => true,
+                'sort_order' => 1,
+                'kicker' => 'Sattwik Foods-এর',
+                'headline' => 'গাওয়া ঘি',
+                'ribbon' => 'স্বাদে ও ঘ্রাণে অতুলনীয়',
+                'points' => "বিশ্বস্ত খামারের দুধ থেকে প্রস্তুত\nপ্রাকৃতিক ঘ্রাণ ও সমৃদ্ধ স্বাদ\nকোনো কৃত্রিম রং বা সংরক্ষক নয়\nনিরাপদ ও স্বাস্থ্যসম্মত প্যাকেজিং",
+                'hero_image' => 'images/sattwik/landing-hero.webp',
+                'product_ids' => Product::whereIn('slug', ['sattwik-gawa-ghee-250g', 'sattwik-gawa-ghee-500g'])->orderBy('price')->pluck('id')->all(),
+                'why_title' => 'কেন Sattwik Foods-এর গাওয়া ঘি?',
+                'why_points' => "বিশ্বস্ত খামারের দুধ থেকে\n১০০% প্রাকৃতিক\nনিরাপদ ও স্বাস্থ্যসম্মত\nরান্নায় আনে অসাধারণ স্বাদ",
+                'gallery_title' => 'প্রতিটি রান্নায় স্বাদের ছোঁয়া',
+                'gallery' => [
+                    ['image' => 'images/sattwik/food-biryani.webp', 'caption' => 'পোলাও ও বিরিয়ানি'],
+                    ['image' => 'images/sattwik/food-halwa.webp', 'caption' => 'মিষ্টান্ন ও হালুয়া'],
+                ],
+                'show_faq' => true,
+                'meta_title' => 'গাওয়া ঘি — স্বাদে ও ঘ্রাণে অতুলনীয় | Sattwik Foods',
+                'meta_description' => 'Sattwik Foods-এর খাঁটি গাওয়া ঘি — বিশ্বস্ত খামারের দুধ থেকে তৈরি, কোনো কৃত্রিম রং বা সংরক্ষক নেই। ২৫০ ও ৫০০ গ্রাম প্যাক, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।',
+            ]);
+
             // ---- Shop details ----
             $settings = [
                 'site_description' => 'Sattwik Foods — বিশ্বস্ত খামারের দুধ থেকে তৈরি খাঁটি গাওয়া ঘি। স্বাদে ও ঘ্রাণে অতুলনীয়। সারা বাংলাদেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি।',

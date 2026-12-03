@@ -8,7 +8,7 @@
         position: relative;
         overflow: hidden;
         background:
-            radial-gradient(ellipse at 30% 120%, rgba(226, 169, 59, .28), transparent 60%),
+            radial-gradient(ellipse at 30% 120%, rgba(200, 162, 75, .28), transparent 60%),
             linear-gradient(120deg, var(--sf-maroon-deep) 0%, var(--sf-maroon) 45%, var(--sf-red) 100%);
         color: #fff;
     }
@@ -64,7 +64,7 @@
         }
 
         .lp-hero-pic::after {
-            background: linear-gradient(90deg, var(--sf-maroon) 0%, rgba(125, 15, 22, .55) 14%, transparent 38%);
+            background: linear-gradient(90deg, var(--sf-maroon) 0%, rgba(133, 22, 36, .55) 14%, transparent 38%);
         }
     }
 
@@ -83,7 +83,7 @@
         font-size: clamp(54px, 12vw, 96px);
         font-weight: 800;
         line-height: 1.1;
-        background: linear-gradient(180deg, #ffe9a8 0%, #f6c84f 55%, #d99a22 100%);
+        background: linear-gradient(180deg, #f7e7b4 0%, #dcbb63 55%, #a9843a 100%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -95,7 +95,7 @@
         display: inline-block;
         margin-top: 8px;
         padding: 8px 34px 10px;
-        background: linear-gradient(180deg, #fbe3a1, var(--sf-gold));
+        background: linear-gradient(180deg, #efdcaa, var(--sf-gold));
         color: var(--sf-maroon-deep);
         font-family: 'Noto Serif Bengali', serif;
         font-size: clamp(18px, 3.4vw, 26px);
@@ -144,7 +144,7 @@
     .lp-grid {
         display: grid;
         gap: 40px;
-        grid-template-areas: "packs" "order" "why" "uses";
+        grid-template-areas: "packs" "order" "why" "uses" "faq";
         padding-block: 40px 56px;
     }
 
@@ -154,8 +154,9 @@
             grid-template-areas:
                 "packs order"
                 "why   order"
-                "uses  order";
-            grid-template-rows: auto auto 1fr;
+                "uses  order"
+                "faq   order";
+            grid-template-rows: auto auto auto 1fr;
             column-gap: 32px;
             row-gap: 44px;
             padding-block: 48px 64px;
@@ -169,6 +170,7 @@
     .lp-area-packs { grid-area: packs; }
     .lp-area-why { grid-area: why; }
     .lp-area-uses { grid-area: uses; }
+    .lp-area-faq { grid-area: faq; }
 
     .lp-area-order {
         grid-area: order;
@@ -212,7 +214,7 @@
 
     .lp-pack.is-selected {
         border-color: var(--sf-red);
-        box-shadow: 0 0 0 3px rgba(163, 21, 31, .12), 0 16px 30px -22px rgba(125, 15, 22, .8);
+        box-shadow: 0 0 0 3px rgba(165, 29, 45, .12), 0 16px 30px -22px rgba(133, 22, 36, .8);
     }
 
     @media (min-width: 640px) {
@@ -337,7 +339,7 @@
         border-radius: 20px;
         background: #fffdf8;
         border: 2px solid #f0d6a8;
-        box-shadow: 0 24px 44px -30px rgba(90, 10, 16, .7);
+        box-shadow: 0 24px 44px -30px rgba(95, 15, 25, .7);
     }
 
     .lp-order-head {
@@ -481,7 +483,7 @@
         color: #fff;
         font-size: 19px;
         font-weight: 700;
-        box-shadow: 0 0 0 2px #f3c66a inset, 0 12px 22px -12px rgba(125, 15, 22, .9);
+        box-shadow: 0 0 0 2px #dcc078 inset, 0 12px 22px -12px rgba(133, 22, 36, .9);
         cursor: pointer;
         transition: transform .15s, filter .2s;
     }
@@ -519,4 +521,11 @@
         font-size: 30px;
         box-shadow: 0 0 0 6px #d6f0e0;
     }
+}
+
+/* Landing page without a hero picture: text centred, full width */
+@layer components {
+    .lp-hero.is-text-only .lp-hero-inner { grid-template-columns: 1fr; text-align: center; padding-block: 48px; }
+    .lp-hero.is-text-only .lp-checks { justify-items: center; }
+    .lp-hero.is-text-only .lp-hero-cta { justify-content: center; }
 }

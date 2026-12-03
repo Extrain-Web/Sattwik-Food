@@ -39,7 +39,7 @@
                                 @if ($order->email)
                                     <tr><td style="padding:2px 14px;color:#5b6472;">Email</td><td style="padding:2px 14px;">{{ $order->email }}</td></tr>
                                 @endif
-                                <tr><td style="padding:2px 14px 10px;color:#5b6472;vertical-align:top;">Address</td><td style="padding:2px 14px 10px;">{{ implode(', ', array_filter([$order->address, $order->thana, $order->city])) }}</td></tr>
+                                <tr><td style="padding:2px 14px 10px;color:#5b6472;vertical-align:top;">Address</td><td style="padding:2px 14px 10px;">{{ implode(', ', array_filter([$order->address, $order->area, $order->thana, $order->city])) }}</td></tr>
                             </table>
                         </td>
                     </tr>

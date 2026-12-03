@@ -185,7 +185,8 @@ class CheckoutController extends Controller
             'email' => ['nullable', 'email', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:100'],
-            'thana' => ['nullable', 'string', 'max:100'],
+            'thana' => ['required', 'string', 'max:100'],
+            'area' => ['required', 'string', 'max:150'],
             'delivery_area' => ['nullable', 'in:inside,outside'],
             'delivery_type' => ['nullable', 'in:standard,same_day'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -211,6 +212,8 @@ class CheckoutController extends Controller
             'phone.regex' => 'Phone number must be a valid 11-digit Bangladeshi mobile number (e.g. 01700000000).',
             'address.required' => 'Please enter your delivery address.',
             'city.required' => 'Please select your delivery district.',
+            'thana.required' => 'Please select your thana / upazila.',
+            'area.required' => 'Please enter your area (e.g. Mirpur 10).',
             'payment_method.in' => 'This payment method is not available right now. Please choose another one.',
             'sender_number.required' => 'Please enter the number you sent the money from.',
             'sender_number.regex' => 'Sender number must be a valid Bangladeshi mobile number (e.g. 01700000000).',
@@ -276,6 +279,23 @@ class CheckoutController extends Controller
                 }
             }
 
+            // Combo offers: their items come off the shelf too (checked after any separately
+            // bought units of the same products were taken above).
+            $comboQtys = [];
+            foreach ($items as $item) {
+                if ($item->product->is_combo) {
+                    $comboQtys[$item->product->id] = ($comboQtys[$item->product->id] ?? 0) + (int) $item->quantity;
+                }
+            }
+            foreach (\App\Support\ComboStock::itemsFor($comboQtys) as $itemId => $qty) {
+                $part = Product::whereKey($itemId)->lockForUpdate()->first(['id', 'name', 'stock']);
+                if (! $part || $qty > (int) $part->stock) {
+                    throw ValidationException::withMessages(['quantity' => 'Not enough stock of '.($part->name ?? 'a combo item').' for this combo offer.']);
+                }
+                Product::whereKey($itemId)->decrement('stock', $qty);
+                $taken['products'][$itemId] = ($taken['products'][$itemId] ?? 0) + $qty;
+            }
+
             // Count the coupon use, but never past its usage limit (two shoppers at once).
             if ($coupon) {
                 $claimed = Coupon::whereKey($coupon->id)
@@ -296,6 +316,7 @@ class CheckoutController extends Controller
                 'address' => $data['address'],
                 'city' => $data['city'],
                 'thana' => $data['thana'] ?? null,
+                'area' => $data['area'] ?? null,
                 'delivery_area' => $data['delivery_area'],
                 'delivery_type' => $data['delivery_type'],
                 'notes' => $data['notes'] ?? null,

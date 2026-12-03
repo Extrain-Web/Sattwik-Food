@@ -221,7 +221,7 @@
                         </div>
 
                         {{-- Thana (searchable, follows the district) --}}
-                        <div x-data="searchSelect({ options: @js($thanas), selected: @js(old('thana')), placeholder: 'Select Thana (Optional)' })"
+                        <div x-data="searchSelect({ options: @js($thanas), selected: @js(old('thana')), placeholder: 'Select Thana / Upazila *' })"
                             x-ref="thanaBox" data-thana-select @click.outside="open = false" class="relative">
                             <input type="hidden" name="thana" x-model="selected">
 
@@ -252,6 +252,12 @@
                                     </li>
                                 </ul>
                             </div>
+                        </div>
+
+                        {{-- Area (brief: district, thana/upazila, area, full address) --}}
+                        <div class="sm:col-span-2">
+                            <input type="text" name="area" value="{{ old('area') }}" required maxlength="150" placeholder="Area * (e.g. Mirpur 10, Agrabad)"
+                                class="w-full rounded border border-brand-navy/15 px-3 py-2.5 text-sm placeholder:text-brand-navy/40 focus:border-brand-orange focus:outline-none">
                         </div>
 
                         <p class="text-xs text-brand-navy/50 sm:col-span-2">
@@ -485,9 +491,9 @@
                 {{-- Special notes --}}
                 <div class="rounded border border-brand-navy/10 bg-white p-4 sm:p-5">
                     <h2 class="mb-3 border-l-4 border-brand-orange pl-3 text-base font-bold text-brand-navy">
-                        Special notes <span class="text-xs font-normal text-brand-navy/50">(Optional)</span>
+                        Delivery instructions <span class="text-xs font-normal text-brand-navy/50">(Optional)</span>
                     </h2>
-                    <textarea name="notes" id="checkout-notes" rows="3" maxlength="300" placeholder="Anything we should know about this order?"
+                    <textarea name="notes" id="checkout-notes" rows="3" maxlength="300" placeholder="e.g. Please deliver after 5 PM"
                         class="w-full rounded border border-brand-navy/15 px-3 py-2.5 text-sm placeholder:text-brand-navy/40 focus:border-brand-orange focus:outline-none">{{ old('notes') }}</textarea>
                     <p class="mt-1 text-right text-xs text-brand-navy/40"><span id="notes-count">{{ strlen(old('notes', '')) }}</span> / 300 characters</p>
                 </div>

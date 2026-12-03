@@ -26,9 +26,9 @@ class DashboardController extends Controller
             'orders' => Order::count(),
             'pending_orders' => Order::where('status', 'pending')->count(),
             'customers' => User::customers()->count(),
-            'products' => Product::count(),
+            'products' => Product::where('is_combo', false)->count(),
             'categories' => Category::count(),
-            'low_stock_products' => Product::where('stock', '<=', 5)->count(),
+            'low_stock_products' => Product::where('is_combo', false)->where('stock', '<=', 5)->count(),
         ];
 
         // Chart 1: Revenue last 7 days

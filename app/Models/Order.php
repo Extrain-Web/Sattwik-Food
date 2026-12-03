@@ -53,6 +53,7 @@ class Order extends Model
         'address',
         'city',
         'thana',
+        'area',
         'delivery_area',
         'delivery_type',
         'notes',

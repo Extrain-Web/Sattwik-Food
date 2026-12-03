@@ -132,8 +132,10 @@
                         <span x-text="district === 'Dhaka' ? '{{ $areas['inside']['label'] }}' : '{{ $areas['outside']['label'] }}'"></span>
                     </div>
 
-                    <input type="text" name="thana" value="{{ old('thana') }}" placeholder="Thana / Area (optional)"
-                        class="rounded border border-brand-navy/15 px-3 py-2 text-sm focus:border-brand-orange focus:outline-none sm:col-span-2">
+                    <input type="text" name="thana" value="{{ old('thana') }}" placeholder="Thana / Upazila (optional)"
+                        class="rounded border border-brand-navy/15 px-3 py-2 text-sm focus:border-brand-orange focus:outline-none">
+                    <input type="text" name="area" value="{{ old('area') }}" placeholder="Area (optional)"
+                        class="rounded border border-brand-navy/15 px-3 py-2 text-sm focus:border-brand-orange focus:outline-none">
 
                     <textarea name="notes" rows="2" placeholder="Order note (optional)"
                         class="rounded border border-brand-navy/15 px-3 py-2 text-sm focus:border-brand-orange focus:outline-none sm:col-span-2">{{ old('notes') }}</textarea>

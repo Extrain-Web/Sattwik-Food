@@ -86,7 +86,7 @@ class ShopController extends Controller
         }
 
         // --- The product grid: every active filter applied ---
-        $products = Product::with(['category', 'images', 'brand', 'variants:id,product_id,stock,is_active'])
+        $products = Product::with(['category', 'images', 'brand', 'variants:id,product_id,stock,is_active', 'comboItems'])
             ->active()
             ->when($noMatch, fn ($q) => $q->whereRaw('0 = 1'))
             ->when($categoryIds->isNotEmpty(), fn ($q) => $q->inCategories($categoryIds))
@@ -97,6 +97,7 @@ class ShopController extends Controller
             ->when($request->boolean('in_stock'), fn ($q) => $q->where('stock', '>', 0))
             ->when($request->boolean('out_of_stock'), fn ($q) => $q->where('stock', '<=', 0))
             ->when($request->boolean('on_sale'), fn ($q) => $q->whereRaw('(old_price - price) > 0'))
+            ->when($request->boolean('combo'), fn ($q) => $q->where('is_combo', true))
             ->when($selectedFlags->isNotEmpty(), fn ($q) => $q->where(function ($sub) use ($selectedFlags) {
                 foreach ($selectedFlags as $flag) {
                     $sub->orWhere(self::FLAGS[$flag], true);
@@ -150,6 +151,7 @@ class ShopController extends Controller
             'categoryCounts' => $categoryCounts,
             'flagCounts' => $flagCounts,
             'availabilityCounts' => $availabilityCounts,
+            'comboCount' => (int) Product::active()->combos()->count(),
         ]);
     }
 

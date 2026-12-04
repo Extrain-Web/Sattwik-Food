@@ -9,6 +9,16 @@
     RewriteRule ^sattwik_app(/.*)?$ - [F,L]
     RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
+    # Always open the site on https. Skipped for local development hosts and for
+    # /.well-known/ (SSL certificate checks), and behind a proxy that already used https.
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !\.(localhost|test)(:[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

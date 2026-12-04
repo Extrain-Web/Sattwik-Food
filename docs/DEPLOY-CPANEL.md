@@ -31,6 +31,7 @@ Extensions-এ টিক দিন: `pdo_sqlite`, `sqlite3`, `mbstring`, `openss
 - **লগইন করেই পাসওয়ার্ড বদলান:** `https://আপনার-ডোমেইন/user/dashboard` → পাসওয়ার্ড বদলের অংশ।
 
 ## ৫. তারপর যা করবেন
+- **https (SSL):** cPanel → **SSL/TLS Status** → **Run AutoSSL** (ডোমেইনের DNS কাজ করার পরেই হয়)। SSL হয়ে গেলে `.htaccess` নিজেই সব `http://` ভিজিটরকে `https://`-এ পাঠিয়ে দেয়।
 - **https চালু হলে** `sattwik_app/.env`-এ `SESSION_SECURE_COOKIE=true` করে দিন।
 - **ডোমেইন:** `.env`-এ `APP_URL` না বদলালেও সাইট যে ডোমেইনে খোলা হয় সেটাই ব্যবহার করে। চাইলে `APP_URL=https://আপনার-ডোমেইন` লিখে দিন।
 - **Cloudflare ব্যবহার করলে** `.env`-এ `TRUSTED_PROXIES=*`।
@@ -53,6 +54,7 @@ Extensions-এ টিক দিন: `pdo_sqlite`, `sqlite3`, `mbstring`, `openss
 | **403 Forbidden / Index of /** | `index.php` বা `.htaccess` public_html-এ নেই — জিপ ঠিক public_html-এ এক্সট্রাক্ট হয়েছে কিনা দেখুন (ভুল করে `public_html/Sattwik-Food-cpanel/...` হলে ভেতরের সব এক ধাপ ওপরে সরান)। |
 | পুরনো পেজ / "Coming soon" দেখায় | public_html-এ পুরনো `index.html` রয়ে গেছে — মুছে দিন। |
 | ডিজাইন (CSS) নেই | `build` ফোল্ডার public_html-এ আছে কিনা দেখুন। |
+| ঠিকানার পাশে **"Not secure"** / "doesn't support a secure connection" | SSL নেই: ওপরের মতো AutoSSL চালান। SSL থাকলেও দেখালে `public_html/.htaccess` পুরনো — নতুনটা দিন (এতে https-এ পাঠানোর নিয়ম আছে)। |
 | লগইন করলে 419 / আবার লগইন পেজ | https না থাকলে `SESSION_SECURE_COOKIE=false` রাখুন; ব্রাউজারের cookie মুছে আবার চেষ্টা করুন। |
 | ছবি আপলোড হয় না / "আপলোড হয়নি" পেজ | ওপরের "ছবি আপলোড" অংশ দেখুন; `public_html/storage`-এর permission 755 কিনা দেখুন। |
 | ছবি দেখায় না | `public_html/storage` ফোল্ডার আছে কিনা দেখুন। |

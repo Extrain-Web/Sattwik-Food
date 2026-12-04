@@ -32,8 +32,7 @@ Extensions-এ টিক দিন: `pdo_sqlite`, `sqlite3`, `mbstring`, `openss
 
 ## ৫. তারপর যা করবেন
 - **https (SSL):** cPanel → **SSL/TLS Status** → **Run AutoSSL** (ডোমেইনের DNS কাজ করার পরেই হয়)। SSL হয়ে গেলে `.htaccess` নিজেই সব `http://` ভিজিটরকে `https://`-এ পাঠিয়ে দেয়।
-- **https চালু হলে** `sattwik_app/.env`-এ `SESSION_SECURE_COOKIE=true` করে দিন।
-- **ডোমেইন:** `.env`-এ `APP_URL` না বদলালেও সাইট যে ডোমেইনে খোলা হয় সেটাই ব্যবহার করে। চাইলে `APP_URL=https://আপনার-ডোমেইন` লিখে দিন।
+- জিপের `.env` আগে থেকেই `sattwikfoods.com`-এর জন্য সাজানো: `APP_URL=https://sattwikfoods.com`, `SESSION_SECURE_COOKIE=true`। অন্য ডোমেইনে বসালে `APP_URL` বদলে দিন। SSL না থাকা কোনো হোস্টে বসালে `SESSION_SECURE_COOKIE=false` দিন, `.htaccess` থেকে "Always open the site on https" অংশটা মুছুন।
 - **Cloudflare ব্যবহার করলে** `.env`-এ `TRUSTED_PROXIES=*`।
 - **ইমেইল:** Admin → Settings → SMTP-তে মেইল সার্ভারের তথ্য দিলে অর্ডার কনফার্মেশন ইমেইল যাবে।
 - **Steadfast, Meta Pixel, Telegram:** Admin → Settings থেকে key/ID বসান।
@@ -55,7 +54,7 @@ Extensions-এ টিক দিন: `pdo_sqlite`, `sqlite3`, `mbstring`, `openss
 | পুরনো পেজ / "Coming soon" দেখায় | public_html-এ পুরনো `index.html` রয়ে গেছে — মুছে দিন। |
 | ডিজাইন (CSS) নেই | `build` ফোল্ডার public_html-এ আছে কিনা দেখুন। |
 | ঠিকানার পাশে **"Not secure"** / "doesn't support a secure connection" | SSL নেই: ওপরের মতো AutoSSL চালান। SSL থাকলেও দেখালে `public_html/.htaccess` পুরনো — নতুনটা দিন (এতে https-এ পাঠানোর নিয়ম আছে)। |
-| লগইন করলে 419 / আবার লগইন পেজ | https না থাকলে `SESSION_SECURE_COOKIE=false` রাখুন; ব্রাউজারের cookie মুছে আবার চেষ্টা করুন। |
+| লগইন করলে 419 / আবার লগইন পেজ | সাইট `https://` দিয়ে খুলছে কিনা দেখুন (SSL না থাকলে `.env`-এ `SESSION_SECURE_COOKIE=false`); ব্রাউজারের cookie মুছে আবার চেষ্টা করুন। |
 | ছবি আপলোড হয় না / "আপলোড হয়নি" পেজ | ওপরের "ছবি আপলোড" অংশ দেখুন; `public_html/storage`-এর permission 755 কিনা দেখুন। |
 | ছবি দেখায় না | `public_html/storage` ফোল্ডার আছে কিনা দেখুন। |
 

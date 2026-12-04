@@ -17,6 +17,10 @@ APP="$STAGE/sattwik_app"
 ZIP="$OUT_DIR/Sattwik-Food-cpanel.zip"
 ADMIN_EMAIL="${ADMIN_EMAIL:-admin@gmail.com}"
 ADMIN_PASSWORD="${ADMIN_PASSWORD:-admin@gmail.com}"
+# The live domain. The site opens on https only (.htaccess redirects http), so session
+# cookies are marked secure. For a host without SSL yet: SECURE_COOKIE=false bash deploy/build-cpanel.sh
+SITE_URL="${SITE_URL:-https://sattwikfoods.com}"
+SECURE_COOKIE="${SECURE_COOKIE:-true}"
 
 cd "$ROOT"
 echo "→ Building CSS/JS"
@@ -56,8 +60,7 @@ APP_ENV=production
 APP_KEY=
 APP_DEBUG=false
 APP_TIMEZONE=Asia/Dhaka
-# Leave as is: the site uses the domain it is opened on. Put your domain here if you like.
-APP_URL=https://your-domain.com
+APP_URL=$SITE_URL
 # "*" if the site is behind Cloudflare, empty when visitors reach the server directly
 TRUSTED_PROXIES=
 
@@ -80,8 +83,8 @@ SESSION_LIFETIME=120
 SESSION_ENCRYPT=false
 SESSION_PATH=/
 SESSION_DOMAIN=null
-# Set to true once the site opens on https
-SESSION_SECURE_COOKIE=false
+# true = login cookies only travel over https (the site redirects http to https)
+SESSION_SECURE_COOKIE=$SECURE_COOKIE
 
 BROADCAST_CONNECTION=log
 FILESYSTEM_DISK=local
